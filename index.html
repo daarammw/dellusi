@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dellusi démo</title>
+<meta name="claude:search" content="Démo d'une plateforme de carte de fidélité digitale pour les commerces de quartier : barbiers, salons de coiffure, cafés, boutiques. Le commerçant crée son compte, donne un tampon à chaque passage, voit ses clients et règle des messages automatiques de relance. Le client a une carte à tampons avec QR code dans son téléphone, sans application. Interface bleu et blanc, style application mobile.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#081633);--soft:light-dark(#eef3ff,#0f2147);--line:light-dark(#d9e3f7,#22396b);--ink:light-dark(#07142e,#eef3ff);--mut:light-dark(#4d5b78,#a9b8d8);--blue:#0b4dff;--deep:#06215f;--yel:#ffd21f;--ok:#0e8a4c;--red:#e5243b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:14px;border:0;padding:10px 18px;font-weight:800}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.b1{background:var(--blue);color:#fff}.b2{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}.b3{background:var(--yel);color:#07142e}
+.note{font-size:13px;color:var(--mut)}
+.view{display:none}.view.on{display:block}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .lg{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;text-decoration:none;margin-right:auto}
+nav .lg i{width:34px;height:34px;border-radius:10px;background:var(--yel);display:grid;place-items:center;color:#07142e;font-style:normal;font-size:20px}
+nav a.t{color:#cfe0ff;text-decoration:none;font-weight:700;font-size:15px;padding:8px 6px}
+body:not(.pro) nav a.p,body.pro nav a.v{display:none}
+body.cli nav a.t{display:none}
+.cbar{display:none;background:var(--yel);color:#07142e;font-weight:700;font-size:14px;padding:10px max(5vw,16px)}.cbar a{color:#07142e;font-weight:900}body.cli .cbar{display:block}body.guest .cbar,body.guest nav{display:none!important}body.pro #pickl{display:none}
+
+.ah,.bn,.menu{display:none}
+body.app>nav:first-of-type{display:none}
+body.app .ah{display:flex;position:sticky;top:0;z-index:30;background:var(--deep);color:#fff;align-items:center;gap:12px;padding:10px max(5vw,16px)}
+.ahl{display:flex;align-items:center;gap:10px;flex:1;min-width:0}.ahl b{font-size:19px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg2{width:72px;height:72px;border-radius:20px;background:var(--blue) center/cover;display:grid;place-items:center;color:#fff;font-weight:900;font-size:30px;flex:none}.lg2.sm{width:40px;height:40px;border-radius:12px;font-size:18px}
+.burg{width:44px;height:44px;padding:0;background:rgba(255,255,255,.12);border-radius:12px;display:grid;align-content:center;justify-items:center;gap:5px}.burg i{display:block;width:20px;height:2.5px;border-radius:2px;background:#fff}
+body.app .menu.on{display:block;position:fixed;top:66px;right:max(5vw,16px);z-index:40;width:min(300px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border-radius:20px;padding:18px;box-shadow:0 20px 50px rgba(6,33,95,.3)}
+.menu .mb{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}.menu .mb i{width:34px;height:34px;border-radius:10px;background:var(--yel);display:grid;place-items:center;font-style:normal;color:#07142e}
+.menu a{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none}.menu .b2{width:100%;margin-top:14px}
+body.app .bn{display:flex;position:fixed;top:auto;bottom:0;flex-wrap:nowrap;left:0;right:0;z-index:30;background:var(--bg);box-shadow:0 -1px 0 var(--line),0 -8px 24px rgba(6,33,95,.08);padding:6px max(5vw,16px) calc(6px + env(safe-area-inset-bottom))}
+.bn a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mut);font-weight:800;font-size:13px;text-decoration:none;padding:6px}
+.bn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.bn a.on{color:var(--blue)}
+body.app{padding-bottom:90px}body.app .toast{bottom:92px}
+.sec{font-size:22px;margin:26px 0 4px}
+.ptabs{display:flex;gap:8px;overflow-x:auto;margin:16px 0 6px;padding-bottom:4px}.ptabs button{flex:none;background:var(--soft);color:var(--ink)}.ptabs button.on{background:var(--blue);color:#fff}
+.logo-up label.b2,a.b1{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none}
+.pcard{display:flex;gap:16px;align-items:center;margin:4px 0 16px}.pcard b{display:block;font-size:22px;font-weight:900}.pcard .note{display:block;margin-bottom:8px}
+label.b2.small{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:12px;font-weight:800;font-size:14px}
+.opts{margin-top:18px;border-radius:20px;background:var(--soft);overflow:hidden}.opts a{display:flex;align-items:center;gap:14px;padding:18px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}.opts a:last-child{border:0}.opts span{font-size:22px}.opts b{flex:1;font-size:17px}.opts i{font-style:normal;font-size:28px;color:var(--mut);line-height:1}
+.back{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--soft);margin-bottom:8px}.back svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.logo-up{display:flex;align-items:center;gap:16px;margin:14px 0}
+nav a.t.on{color:#fff;box-shadow:inset 0 -3px 0 var(--yel)}
+</style>
+<nav><a class="lg" href="#accueil"><i>D</i>Dellusi</a><a class="t v" href="#accueil">Accueil</a><a class="t v" href="#inscription">Créer un compte</a><a class="t v" href="#tableau">Voir la démo</a><a class="t p" href="#tableau">Accueil</a><a class="t p" href="#profil">Profil</a></nav>
+<header class="ah"><div class="ahl"><span class="lg2 sm" id="ah_logo"></span><b id="ah_name"></b></div><button class="burg" id="burg" aria-label="Menu" type="button"><i></i><i></i><i></i></button></header>
+<div class="menu" id="menu"><div class="mb"><i>D</i>Dellusi</div><p class="note">Carte de fidélité pour les commerces</p><a href="#rejoindre">Voir comme un client (démo)</a><a href="#accueil" id="m_site">Le site Dellusi</a><button class="b2" id="out" type="button">Se déconnecter</button><a href="#" id="wipe" style="border:0;color:var(--mut);font-size:13px;text-align:center">Démo : tout effacer</a></div>
+<nav class="bn"><a href="#tableau" data-b="tableau"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a><a href="#clients" data-b="clients"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.5 2.4 3.5 5.2"/></svg>Clients</a><a href="#qr" data-b="qr"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Code QR</a><a href="#profil" data-b="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profil</a></nav>
+<div id="cbar" class="cbar">Démo : vous voyez ce que voit votre client. <a href="#tableau">Retour à mon espace</a></div>
+
+<!-- ACCUEIL -->
+<section class="view" id="v-accueil">
+<style>
+.hero{background:linear-gradient(160deg,var(--blue),var(--deep));color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:900}
+.hero p{font-size:18px;color:#dbe6ff;max-width:34em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.ph{width:280px;max-width:100%;margin:0 auto;aspect-ratio:9/19;border-radius:40px;background:#0a0d14;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.ph .sc{height:100%;border-radius:30px;background:#0c1230;padding:42px 14px 14px;overflow:hidden;position:relative}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr}}
+</style>
+<div class="start"><div class="sb"><div class="slogo">D</div><h1>Dellusi</h1><p>La carte de fidélité qui fait revenir vos clients.</p>
+<a class="b3 big" href="#inscription">Créer un compte</a><a class="b2 big" href="#connexion">Se connecter</a></div></div>
+<style>.start{min-height:100svh;background:linear-gradient(165deg,var(--blue),var(--deep));color:#fff;display:grid;place-items:center;padding:40px 24px}.sb{width:min(420px,100%);text-align:center}
+.slogo{width:96px;height:96px;margin:0 auto 16px;border-radius:28px;background:var(--yel);color:#07142e;font-weight:900;font-size:56px;display:grid;place-items:center}
+.sb h1{font-size:44px;font-weight:900}.sb p{color:#dbe6ff;font-size:18px;margin:8px 0 30px}
+a.big{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;font-weight:900;font-size:18px;text-decoration:none;margin-top:12px}
+a.b3{background:var(--yel);color:#07142e}.start a.b2{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.disc{display:inline-block;margin-top:30px;color:#cfe0ff;font-weight:700;text-decoration:none}
+#v-accueil>:not(.start):not(style){display:none}
+body.isstart>nav:first-of-type,body.isauth>nav:first-of-type{display:none}</style>
+<div class="band hero" id="decouvrir"><div class="in">
+<div>
+<h1>Vos clients reviennent. Encore et encore.</h1>
+<p>Une carte de fidélité dans le téléphone de vos clients, des tampons à chaque passage et des messages qui les font revenir. Pour barbiers, salons, cafés, boutiques : tous ceux qui vendent.</p>
+<div class="cta"><a href="#inscription"><button class="b3">Créer mon compte</button></a><a href="#carte"><button class="b2">Voir une carte client</button></a></div>
+</div>
+<div class="ph"><div class="sc" id="heroCard"></div></div>
+</div></div>
+
+<style>
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.feat div{background:var(--soft);border-radius:22px;padding:22px}
+.feat b{display:block;font-size:20px;margin:10px 0 6px}
+.feat svg{width:44px;height:44px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.steps div{display:flex;gap:14px;align-items:flex-start}
+.steps span{flex:none;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px}
+@media(max-width:760px){.feat,.steps{grid-template-columns:1fr}}
+</style>
+<div class="band"><div class="in">
+<h2 style="font-size:clamp(28px,4vw,40px)">Trois outils pour ne plus perdre un client</h2>
+<div class="feat">
+<div><svg viewBox="0 0 24 24" fill="none" stroke="#0b4dff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="16" cy="12" r="1.6"/></svg><b>Carte à tampons</b>Le client scanne le QR du comptoir et a sa carte. Chaque passage, un tampon. La carte pleine, un cadeau.</div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="#0b4dff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c5 0 9 3.3 9 8s-4 8-9 8c-1 0-2-.1-3-.4L4 21l1-4c-1.3-1.4-2-3.3-2-5.5 0-4.7 4-8 9-8z"/></svg><b>Messages automatiques</b>Un client qui ne revient pas reçoit un rappel. Tabaski, Korité, anniversaire : un mot au bon moment.</div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="#0b4dff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.5 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Alerte de proximité</b>Votre client passe à 50 m de chez vous ? Sa carte lui rappelle qu'il peut entrer.</div>
+</div>
+<h2 style="font-size:28px;margin-top:44px">Comment ça marche</h2>
+<div class="steps">
+<div><span>1</span><p style="margin:0"><b>Créez votre compte</b><br>Nom du commerce, logo, couleur et récompense.</p></div>
+<div><span>2</span><p style="margin:0"><b>Posez le QR au comptoir</b><br>Vos clients scannent et ont leur carte, sans application.</p></div>
+<div><span>3</span><p style="margin:0"><b>Donnez des tampons</b><br>Un clic par passage. Le reste se fait tout seul.</p></div>
+</div>
+</div></div>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.plans div{border-radius:24px;padding:24px;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line);display:flex;flex-direction:column;gap:8px}
+.plans div.best{background:var(--blue);color:#fff;box-shadow:none}
+.plans .p{font-size:40px;font-weight:900;line-height:1}
+.plans ul{padding-left:18px;margin:6px 0 12px;flex:1}
+@media(max-width:760px){.plans{grid-template-columns:1fr}}
+</style>
+<div class="band" style="background:var(--soft)"><div class="in">
+<h2 style="font-size:clamp(28px,4vw,40px)">Un abonnement par mois. Gratuit pour vos clients.</h2>
+<div class="plans" id="plans"></div>
+<p class="note">Prix d'exemple pour la démo, à fixer par vous.</p>
+</div></div>
+</section>
+
+
+<!-- CONNEXION -->
+<section class="view" id="v-connexion"><div class="band"><div class="form">
+<a class="back" href="#accueil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+<h1>Se connecter</h1><p style="color:var(--mut)">Pas de mot de passe. Écrivez le numéro WhatsApp de votre commerce.</p>
+<form id="lg" class="f"><label class="w">Numéro WhatsApp<input id="l_tel" inputmode="tel" required placeholder="77 000 00 00"></label>
+<div class="w"><button class="b1" type="submit" style="width:100%">Se connecter</button></div></form>
+<p class="note" id="l_err" style="color:#b0182b;font-weight:700"></p>
+<p class="note">Dans la vraie version, vous recevez un code par WhatsApp pour confirmer.</p>
+<p style="margin-top:18px">Pas encore de compte ? <a href="#inscription" style="font-weight:800;color:var(--blue)">Créer un compte</a></p>
+</div></div></section>
+<!-- INSCRIPTION -->
+<section class="view" id="v-inscription">
+<style>
+.form{max-width:640px;margin:0 auto}
+.form h1{font-size:clamp(30px,4vw,42px)}
+.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:20px}
+.f label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+.f .w{grid-column:1/-1}
+.f input,.f select{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px}
+.cols{display:flex;gap:10px;flex-wrap:wrap}
+.cols button{width:48px;height:48px;border-radius:50%;padding:0}
+.cols button.on{outline:4px solid var(--yel);outline-offset:2px}
+@media(max-width:560px){.f{grid-template-columns:1fr}}
+</style>
+<div class="band"><div class="form">
+<a class="back" href="#accueil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+<h1>Créez votre espace commerçant</h1>
+<p style="color:var(--mut)">Deux minutes. Vous pourrez tout changer plus tard.</p>
+<p style="margin:0 0 12px">Déjà un compte ? <a href="#connexion" style="font-weight:800;color:var(--blue)">Se connecter</a></p>
+<div class="trial">🎁 15 jours d'essai gratuit. Aucun paiement maintenant.</div>
+<div class="steps2"><span id="st1" class="on">1. Mon commerce</span><span id="st2">2. Ma carte</span></div>
+<form id="sign" class="f">
+<div class="w g1" style="display:contents">
+<label class="w">Qu'est-ce que vous vendez ?<select id="s_type"><option>Barbier</option><option>Salon de coiffure</option><option>Café</option><option>Restaurant</option><option>Boutique</option><option>Autre</option></select></label>
+<label class="w">Nom du commerce<input id="s_biz" required placeholder="Teranga Barber"></label>
+<label class="w">Numéro WhatsApp du commerce<input id="s_tel" inputmode="tel" required placeholder="77 000 00 00"></label>
+<label>Votre prénom<input id="s_first" required></label>
+<label>Votre nom<input id="s_last" required></label>
+<label class="w">Quartier, ville<input id="s_city" placeholder="Parcelles Assainies, Dakar"></label>
+<div class="w"><button class="b1" type="button" id="next1" style="width:100%">Continuer</button></div>
+</div>
+<div class="w g2" style="display:none">
+<div class="w"><div style="font-weight:700;font-size:15px">Après combien de visites le client gagne son cadeau ?</div>
+<div class="nb"><button type="button" id="nm">−</button><b id="nv">10</b><button type="button" id="np">+</button></div>
+<div class="note" id="nex">Exemple : à la 10e visite, le client reçoit son cadeau.</div></div>
+<label class="w">Le cadeau<input id="s_gift" value="Une coupe offerte"></label>
+<div class="w"><div style="font-weight:700;font-size:14px;margin-bottom:8px">Couleur de la carte</div><div class="cols" id="s_cols"></div></div>
+<div class="w" style="display:flex;gap:10px"><button class="b2" type="button" id="back1">Retour</button><button class="b1" type="submit" style="flex:1">Commencer mes 15 jours gratuits</button></div>
+</div>
+<input type="hidden" id="s_n" value="10">
+</form>
+<style>.trial{background:#fff6cc;color:#5a4500;border-radius:14px;padding:12px 16px;font-weight:700;margin:0 0 16px}
+.steps2{display:flex;gap:10px;margin-bottom:14px}.steps2 span{flex:1;padding:9px;border-radius:12px;background:var(--soft);font-weight:700;font-size:14px;text-align:center;color:var(--mut)}.steps2 span.on{background:var(--blue);color:#fff}
+.nb{display:flex;align-items:center;gap:18px;margin:10px 0 6px}.nb button{width:52px;height:52px;border-radius:50%;background:var(--soft);color:var(--ink);font-size:26px;font-weight:900}.nb b{font-size:40px;font-weight:900;min-width:2ch;text-align:center}</style>
+</div></div>
+</section>
+
+<!-- TABLEAU -->
+<section class="view" id="v-tableau">
+<style>
+.top{background:var(--deep);color:#fff}
+.top .in{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:clamp(28px,4vw,40px);margin-right:auto}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.kpi div{background:rgba(255,255,255,.1);border-radius:18px;padding:16px}
+.kpi b{display:block;font-size:34px;font-weight:900;line-height:1.1}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+.tabs button{background:var(--soft);color:var(--ink)}
+.tabs button.on{background:var(--blue);color:#fff}
+.pane{display:none}.pane.on{display:block}
+@media(max-width:700px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="band top"><div class="in" style="display:block">
+<div class="note" style="color:#cfe0ff" id="t_sub"></div><span id="t_name" hidden></span>
+<div class="kpi" id="kpi"></div>
+</div></div>
+<div class="band" style="padding-top:8px"><div class="in">
+<div class="box" id="reqb" style="margin-top:20px;background:#fff6cc"><h3>Demandes de tampon</h3><p class="note" style="margin:4px 0 6px">Ces clients disent être venus aujourd'hui. Validez si c'est vrai.</p><div id="reqs"></div></div>
+<div class="box" style="margin-top:20px;background:#fff6cc"><h3>Inscriptions à valider</h3><p class="note" style="margin:4px 0 10px">Vos clients s'inscrivent seuls en scannant le QR du comptoir. Validez ceux qui sont vraiment vos clients : ils entrent dans votre liste.</p><div id="news"></div></div>
+<h2 class="sec">Donner un tampon</h2>
+<div class="blk" id="p-tam"><div class="row2">
+<div class="box"><h3>Chercher un client</h3><p class="note" style="margin:4px 0 10px">Ou scannez sa carte avec l'appareil photo, dans la version réelle.</p><input id="q" placeholder="Nom ou numéro" autocomplete="off"><div id="hits"></div></div>
+
+</div></div>
+
+
+
+<style>
+.row2{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:14px}
+.box{background:var(--soft);border-radius:22px;padding:20px}
+.box input{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px}
+.hit{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--bg);margin-top:10px}
+.hit b{flex:1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ok);color:#fff;font-weight:800;border-radius:30px;padding:12px 24px;z-index:50;display:none}
+@media(max-width:760px){.row2{grid-template-columns:1fr}}
+</style>
+
+<style>
+.cl{width:100%;border-collapse:collapse;margin-top:14px}
+.cl th,.cl td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:var(--blue)}
+.tag{display:inline-block;font-size:13px;font-weight:800;border-radius:20px;padding:3px 10px}
+.tag.r{background:#ffe4e7;color:#b0182b}.tag.g{background:#ddf5e8;color:#0b6b3b}.tag.y{background:#fff3c2;color:#6b5200}
+.wa{display:inline-flex;align-items:center;gap:6px;background:#25d366;color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:9px 12px;font-size:14px;min-height:40px}
+</style>
+
+
+<style>
+.rule{display:flex;gap:14px;align-items:flex-start;background:var(--soft);border-radius:18px;padding:16px;margin-top:12px}
+.rule .tx{flex:1}
+.sw{flex:none;width:58px;height:34px;border-radius:30px;background:var(--line);position:relative;padding:0;min-height:34px}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s}
+.sw.on{background:var(--ok)}.sw.on::after{left:28px}
+.msgp{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px;box-shadow:inset 0 0 0 1px var(--line)}
+</style>
+
+<style>
+.prox{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:center;margin-top:14px}
+.map{position:relative;aspect-ratio:1;max-width:340px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,rgba(11,77,255,.25) 0,rgba(11,77,255,.08) 60%,transparent 61%),var(--soft)}
+.map .shop{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:16px;background:var(--blue);display:grid;place-items:center;color:#fff;font-weight:900}
+.map .cust{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;background:var(--yel);border:3px solid #fff;transition:left 1s,top 1s}
+.lock{width:280px;max-width:100%;margin:0 auto;aspect-ratio:9/16;border-radius:34px;background:linear-gradient(170deg,#3a2fb0,#0b4dff 50%,#06215f);color:#fff;text-align:center;padding:40px 14px;position:relative;overflow:hidden}
+.lock .nt{position:absolute;left:12px;right:12px;top:150px;background:rgba(255,255,255,.95);color:#07142e;border-radius:20px;padding:12px 14px;text-align:left;transform:translateY(-260px);transition:transform .5s}
+.lock .nt.on{transform:none}
+.bell{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--soft);color:var(--ink);border-radius:20px;padding:16px;margin-top:12px;border:3px solid transparent}.bell .bi{font-size:34px;filter:grayscale(1);opacity:.5}.bell.on{background:#ddf5e8;border-color:var(--ok)}.bell.on .bi{filter:none;opacity:1}.bell b{font-size:18px}
+.rads{display:flex;gap:10px;margin-top:8px}.rads button{flex:1;background:var(--soft);color:var(--ink)}.rads button.on{background:var(--blue);color:#fff}
+@media(max-width:760px){.prox{grid-template-columns:1fr}}
+</style>
+
+<style>
+.aff{display:grid;grid-template-columns:320px minmax(0,1fr);gap:26px;align-items:center;margin-top:14px}
+.poster{background:var(--blue);color:#fff;border-radius:26px;padding:26px;text-align:center}
+.poster .qr{background:#fff;border-radius:18px;padding:14px;display:inline-block;margin:16px 0}
+@media(max-width:760px){.aff{grid-template-columns:1fr}}
+</style>
+
+</div></div>
+<div class="toast" id="toast"></div>
+</section>
+
+
+<!-- REJOINDRE (client scanne le QR) -->
+<section class="view" id="v-rejoindre">
+<div class="band"><div class="form">
+<div class="jh" id="jh"></div>
+<h1 style="margin-top:18px">Votre carte de fidélité</h1>
+<p style="color:var(--mut)" id="jrule"></p>
+<form id="join" class="f">
+<label>Prénom<input id="j_first" required></label>
+<label>Nom<input id="j_last" required></label>
+<label class="w">Numéro WhatsApp<input id="j_tel" inputmode="tel" required placeholder="77 000 00 00"></label>
+<label class="w">Date d'anniversaire (facultatif)<input id="j_bd" type="date"></label>
+<label class="w">Code de parrainage d'un ami (facultatif)<input id="j_par" placeholder="MOUSSA-1234" autocapitalize="characters"></label>
+<div class="w"><button class="b1" type="submit" style="width:100%">Recevoir ma carte</button></div>
+</form>
+<p class="note" style="margin-top:12px">C'est gratuit. Vos informations restent chez ce commerce.</p>
+</div></div>
+<style>.perf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.perf div{background:var(--bg);border-radius:14px;padding:12px;text-align:center}.perf b{display:block;font-size:26px;font-weight:900;color:var(--blue)}.perf span{font-size:13px;color:var(--mut)}.perf ul{grid-column:1/-1;list-style:none;padding:0;margin:4px 0 0}.perf li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.jh{display:flex;align-items:center;gap:12px;font-weight:900;font-size:22px}.jh i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-style:normal}
+.inbox{list-style:none;padding:0;margin:10px 0}.inbox li{background:var(--soft);border-radius:16px;padding:12px 14px;margin-bottom:8px}.inbox li b{display:block;font-size:13px;color:var(--mut)}</style>
+</section>
+
+<!-- PROFIL -->
+<section class="view" id="v-profil">
+<div class="band"><div class="in">
+<div class="pcard"><div class="lg2" id="pf_logo"></div><div><b id="pc_name"></b><span class="note" id="pc_sub"></span><label class="b2 small" style="cursor:pointer">Changer la photo<input type="file" id="pf_file" accept="image/*" hidden></label></div></div>
+<div class="trial" id="pf_trial"></div>
+<div class="opts">
+<a href="#infos"><span>👤</span><b>Mes informations</b><i>›</i></a>
+<a href="#messages"><span>💬</span><b>Messages automatiques</b><i>›</i></a>
+<a href="#proximite"><span>🔔</span><b>Proximité</b><i>›</i></a>
+</div>
+</div></div>
+</section>
+<section class="view" id="v-infos"><div class="band"><div class="in"><a class="back" href="#profil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Mes informations</h1><form id="pf" class="f">
+<label class="w">Qu'est-ce que vous vendez ?<select id="pf_type"><option>Barbier</option><option>Salon de coiffure</option><option>Café</option><option>Restaurant</option><option>Boutique</option><option>Autre</option></select></label>
+<label class="w">Nom du commerce<input id="pf_biz" required></label>
+<label class="w">Numéro WhatsApp<input id="pf_tel" inputmode="tel" required></label>
+<label>Prénom<input id="pf_first"></label><label>Nom<input id="pf_last"></label>
+<label class="w">Quartier, ville<input id="pf_city"></label>
+<label>Visites pour le cadeau<input id="pf_n" type="number" min="3" max="20"></label>
+<label>Le cadeau<input id="pf_gift"></label>
+<div class="w"><button class="b1" type="submit" style="width:100%">Enregistrer</button></div>
+</form></div></div></section>
+<section class="view" id="v-messages"><div class="band"><div class="in"><a class="back" href="#profil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Messages automatiques</h1><div class="blk" id="p-msg">
+<p class="note">Démo : ici les rappels s'ouvrent dans WhatsApp, prêts à envoyer. Dans la version réelle, ils partent tout seuls.</p>
+<div id="rules"></div>
+<h3 style="margin-top:26px">Rappels à envoyer aujourd'hui</h3><div id="due"></div>
+</div>
+
+</div></div></section>
+<section class="view" id="v-proximite"><div class="band"><div class="in"><a class="back" href="#profil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Proximité</h1><div class="blk" id="p-pro"><div class="prox">
+<div>
+<h3>Message quand un client passe près de vous</h3>
+<button class="bell" id="bell" type="button"><span class="bi">🔔</span><span><b id="bst"></b><span class="note" id="bsub" style="display:block"></span></span></button>
+<div style="font-weight:700;margin-top:16px">Distance</div><div class="rads" id="rads"><button type="button" data-r="50">50 m</button><button type="button" data-r="100">100 m</button></div>
+<label style="display:block;font-weight:700;margin-top:14px">Message<input id="pmsg" style="width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;margin-top:6px"></label>
+<p class="note" style="margin-top:10px">Dans la version réelle, le message s'affiche tout seul sur le téléphone du client, grâce à sa carte dans Apple Wallet ou Google Wallet. Vous ne faites rien.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="b2" id="sim">Démo : faire passer un client</button></div>
+<div class="map" style="margin-top:22px"><div class="shop">D</div><div class="cust" id="cust" style="left:92%;top:20%"></div></div>
+</div>
+<div class="lock"><div style="font-weight:700;opacity:.85">jeudi 8 janvier</div><div style="font-size:64px;font-weight:800">9:41</div><div class="nt" id="pnot"><div style="display:flex;gap:8px;align-items:center;font-weight:800;font-size:14px"><span style="width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px">D</span><span id="pbiz"></span><span style="margin-left:auto;color:#7c8597;font-weight:600">maintenant</span></div><div id="ptxt" style="font-weight:600;font-size:15px;margin-top:6px"></div></div></div>
+</div></div>
+
+</div></div></section>
+<section class="view" id="v-clients"><div class="band"><div class="in"><h1>Clients</h1><div class="blk" id="p-cli"><table class="cl stack"><thead><tr><th>Client</th><th>Tampons</th><th>Dernier passage</th><th>État</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></div></section>
+<section class="view" id="v-qr"><div class="band"><div class="in"><h1>QR du comptoir</h1><div class="blk" id="p-aff"><div class="aff">
+<div class="poster"><div style="font-weight:900;font-size:26px" id="a_biz"></div><div style="font-weight:700;color:#dbe6ff">Scannez et recevez votre carte de fidélité</div><div class="qr" id="qr1"></div><div style="font-weight:900;font-size:20px;color:var(--yel)" id="a_rule"></div></div><div><h3>À poser sur votre comptoir</h3><p style="color:var(--mut)">Imprimez cette affiche. Le client scanne le QR, écrit son nom et son numéro, et sa carte apparaît.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><p class="note" id="jl" style="word-break:break-all;width:100%;margin:0 0 6px"></p><button class="b2" id="cpy">Copier le lien d'inscription</button><a class="b1" href="#rejoindre" style="text-decoration:none;display:inline-flex;align-items:center">Démo : scanner comme un client</a></div></div></div></div></div></div></section>
+
+<!-- CARTE CLIENT -->
+<section class="view" id="v-carte">
+<style>
+.cc{display:block;max-width:520px;margin:0 auto}.cc #cview{margin-bottom:22px}
+.card{border-radius:26px;padding:20px;color:#fff;box-shadow:0 20px 40px rgba(6,33,95,.35)}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}
+.stamps i{aspect-ratio:1;border-radius:50%;border:3px dashed rgba(255,255,255,.65);display:grid;place-items:center;font-style:normal;font-weight:900}
+.stamps i.on{background:#fff;border-style:solid}
+.hist{list-style:none;padding:0;margin:10px 0}.hist li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+@media(max-width:760px){.cc{grid-template-columns:1fr}}
+</style>
+<div class="band"><div class="in">
+<label style="font-weight:700" id="pickl">Voir la carte de <select id="pick" style="min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;margin-left:6px"></select></label>
+<div class="cc" style="margin-top:20px">
+<div id="cview"></div>
+<div><h2 style="font-size:clamp(26px,3.5vw,36px)" id="hello">Ma carte</h2><p style="color:var(--mut)">Montrez ce QR à la caisse à chaque passage. Vous recevez un message à chaque tampon.</p><div class="trial" id="pend">⏳ En attente de validation par le commerce. Vous recevrez un message dès que c'est fait.</div><button class="b1" id="ask" style="width:100%;margin-top:6px">Je suis venu aujourd'hui : demander mon tampon</button><p class="note" id="askn" style="margin-top:6px"></p><h3 style="margin-top:20px">Mes messages</h3><ul class="inbox" id="inbox"></ul><h3 style="margin-top:20px">Historique</h3><ul class="hist" id="hist"></ul><div id="parb" class="box" style="margin-top:12px"><h3>Mon code de parrainage</h3><div style="font-size:28px;font-weight:900;letter-spacing:1px;margin:6px 0" id="pcode"></div><p class="note" style="margin-bottom:10px">Un ami entre ce code en s'inscrivant. À son 1er passage, vous gagnez chacun 1 tampon.</p><button class="b1" id="par">Partager mon code</button><div class="perf" id="perf"></div></div></div>
+</div>
+</div></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const K='dellusi-demo-v1',day=864e5,now=Date.now();
+const COLS=['#0b4dff','#06215f','#0e8a4c','#e5243b','#8a2be2','#c27c0e'];
+const sample=()=>({m:{type:'Barbier',biz:'Teranga Barber',first:'Ibrahima',last:'Ndiaye',tel:'77 000 00 00',city:'Parcelles Assainies, Dakar',n:10,gift:'Une coupe offerte',col:'#0b4dff',sample:true},
+ c:[['Modou Diop','77 000 00 01',7,5],['Ibou Sarr','77 000 00 02',2,25],['Awa Fall','77 000 00 03',10,2],['Cheikh Ba','77 000 00 04',4,19],['Fatou Sy','77 000 00 05',1,0]].map(([n,t,s,d],i)=>({id:'c'+i,name:n,tel:t,st:s,log:Array.from({length:s},(_,k)=>now-(d+k*14)*day)})),
+ r:{relance:{on:true,days:21,txt:'{prenom}, ça fait longtemps ! On te garde une place cette semaine ?'},fete:{on:true,txt:'Bonne fête {prenom} ! Passe nous voir pour ta coupe.'},anniv:{on:false,txt:'Joyeux anniversaire {prenom} ! Un tampon offert ce mois-ci.'},prox:{on:true,rad:50,txt:'Tu es à côté ! Passe dire bonjour, ta carte a déjà {tampons} tampon(s).'}}});
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!S||!S.m)S=sample();
+(()=>{const h=location.hash;if(!h.startsWith('#r-'))return;try{const p=JSON.parse(new TextDecoder().decode(new Uint8Array(h.slice(3).match(/../g).map(x=>parseInt(x,16)))));if(S.m.biz!==p.b){S={m:{type:p.t,biz:p.b,n:+p.n||10,gift:p.g,col:p.c||'#0b4dff',guest:true},c:[],r:sample().r}}}catch(e){}history.replaceState(null,'','#rejoindre')})();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const first=n=>String(n).split(' ')[0],ago=t=>{const d=Math.floor((Date.now()-t)/day);return d<=0?"aujourd'hui":d==1?'hier':'il y a '+d+' j'};
+const last=c=>c.log.length?Math.max(...c.log):(c.joined||Date.now()),fill=(t,c)=>t.replace('{prenom}',first(c.name)).replace('{tampons}',c.st%S.m.n||(c.st?S.m.n:0));
+const wa=(tel,txt)=>'https://wa.me/221'+String(tel).replace(/\D/g,'').slice(-9)+'?text='+encodeURIComponent(txt);
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2200)};
+const cardHTML=(c,big)=>{const n=S.m.n,k=c?c.st%n:0,full=c&&c.st>0&&c.st%n==0;return `<div class="card" style="background:linear-gradient(140deg,${S.m.col},#06215f)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:18px">${esc(S.m.biz)}</b><span style="font-size:13px;opacity:.85">${c?esc(c.name):''}</span></div><div class="stamps">${Array.from({length:n},(_,j)=>`<i class="${full||j<k?'on':''}" style="color:${S.m.col}">${full||j<k?'✓':''}</i>`).join('')}</div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>TAMPONS</span><span>${full?n:k} / ${n}</span></div>${full?`<div style="margin-top:12px;background:var(--yel);color:#07142e;border-radius:14px;padding:10px;text-align:center;font-weight:900">${esc(S.m.gift)} !</div>`:`<div style="margin-top:12px;font-size:14px;opacity:.9">Encore ${n-k} pour : ${esc(S.m.gift)}</div>`}<div class="cq" style="background:#fff;border-radius:14px;padding:10px;margin:14px auto 0;width:${big?150:120}px"></div></div>`};
+const qr=(el,txt,s)=>{el.innerHTML='';if(window.QRCode)new QRCode(el,{text:txt,width:s,height:s,colorDark:'#07142e',colorLight:'#ffffff'});else el.textContent='QR'};
+// accueil
+const plans=[['Démarrage','5 000','1 carte, jusqu\'à 200 clients, rappels WhatsApp en un clic'],['Pro','10 000','Messages automatiques, alerte de proximité, parrainage, clients illimités'],['Plusieurs boutiques','25 000','Jusqu\'à 5 points de vente, statistiques par boutique']];
+$('plans').innerHTML=plans.map(([n,p,d],i)=>`<div class="${i==1?'best':''}"><b style="font-size:20px">${n}</b><span class="p">${p} F</span><span>par mois</span><ul>${d.split(', ').map(x=>`<li>${x}</li>`).join('')}</ul><a href="#inscription"><button class="${i==1?'b3':'b1'}" style="width:100%">Commencer</button></a></div>`).join('');
+const hero=()=>{const c=S.c[0]||{id:'demo',name:'Votre client',st:Math.min(3,S.m.n-1),log:[]};$('heroCard').innerHTML=`<div style="color:#fff;font-weight:800;font-size:15px;margin-bottom:10px">Cartes</div>${cardHTML(c)}`;qr($('heroCard').querySelector('.cq'),'dellusi:'+c.id,100)};
+// inscription
+let col=S.m.col;$('s_cols').innerHTML=COLS.map(c=>`<button type="button" data-c="${c}" aria-label="Couleur" style="background:${c}"></button>`).join('');
+const markCol=()=>$('s_cols').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c==col));markCol();
+$('s_cols').onclick=e=>{const b=e.target.closest('button');if(b){col=b.dataset.c;markCol()}};
+
+(()=>{const g1=document.querySelector('.g1'),g2=document.querySelector('.g2');let n=10;const up=()=>{$('nv').textContent=n;$('s_n').value=n;$('nex').textContent='Exemple : à la '+n+'e visite, le client reçoit son cadeau.'};
+$('nm').onclick=()=>{n=Math.max(3,n-1);up()};$('np').onclick=()=>{n=Math.min(20,n+1);up()};
+$('next1').onclick=()=>{for(const i of['s_biz','s_tel','s_first','s_last'])if(!$(i).reportValidity())return;g1.style.display='none';g2.style.display='contents';$('st1').className='';$('st2').className='on';scrollTo(0,0)};
+$('back1').onclick=()=>{g2.style.display='none';g1.style.display='contents';$('st2').className='';$('st1').className='on'};
+$('sign').addEventListener('reset',()=>{n=10;up();$('back1').onclick()})})();
+$('sign').onsubmit=e=>{e.preventDefault();S={m:{type:$('s_type').value,biz:$('s_biz').value.trim(),first:$('s_first').value.trim(),last:$('s_last').value.trim(),tel:$('s_tel').value.trim(),city:$('s_city').value.trim(),n:+$('s_n').value,gift:$('s_gift').value.trim()||'Un cadeau',col,created:Date.now()},c:[],r:sample().r};S.r.prox.on=false;S.r.prox.rad=50;S.out=false;save();e.target.reset();all();location.hash='tableau';toast('Espace créé ! Essai gratuit : 15 jours')};
+// tableau
+const V=()=>S.c.filter(c=>!c.pending&&!c.refused);
+const kpi=()=>{const w=V().reduce((a,c)=>a+c.log.filter(t=>now-t<7*day).length,0),due=V().filter(c=>now-last(c)>S.r.relance.days*day).length,rw=V().reduce((a,c)=>a+Math.floor(c.st/S.m.n),0);
+ $('kpi').innerHTML=[[V().length,'clients'],[w,'tampons cette semaine'],[rw,'récompenses gagnées'],[due,'à relancer']].map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('')};
+const logo=el=>{el.style.backgroundImage=S.m.logo?`url(${S.m.logo})`:'';el.style.backgroundColor=S.m.col;el.textContent=S.m.logo?'':(S.m.biz[0]||'D').toUpperCase()};
+const head=()=>{$('ah_name').textContent=S.m.biz;logo($('ah_logo'));logo($('pf_logo'));$('pc_name').textContent=S.m.biz;$('pc_sub').textContent=[S.m.type,S.m.city].filter(Boolean).join(' · ');$('m_site').style.display=S.m.sample?'':'none';$('t_name').textContent=S.m.biz;$('t_sub').textContent=`${S.m.type} · ${S.m.city||''}${S.m.sample?' · exemple de démo':''}`};
+const msg=(c,t)=>{(c.msgs=c.msgs||[]).unshift({t:Date.now(),x:t})};
+const stamp=id=>{const c=S.c.find(x=>x.id==id);if(c.par&&!c.log.length){const pr=S.c.find(x=>x.id==c.par);if(pr){c.st++;pr.st++;pr.log.push(Date.now());msg(pr,`Ton ami ${first(c.name)} est venu chez ${S.m.biz} avec ton code : +1 tampon pour toi !`)}}c.st++;c.log.push(Date.now());c.nw=false;const k=c.st%S.m.n,full=k==0;
+ msg(c,full?`Bravo ${first(c.name)} ! Ta carte est pleine : ${S.m.gift}. Montre ce message à ${S.m.biz}.`:`+1 tampon chez ${S.m.biz} ! Tu as ${k}/${S.m.n}. Encore ${S.m.n-k} pour : ${S.m.gift}.`);
+ save();all();toast(`Tampon donné. Message envoyé à ${first(c.name)}`)};
+const reqs=()=>{const L=V().filter(c=>c.req);$('reqb').style.display=L.length?'':'none';$('reqs').innerHTML=L.map(c=>`<div class="hit"><b>${esc(c.name)}<br><span class="note">${c.st%S.m.n} / ${S.m.n} · demandé ${ago(c.req)}</span></b><button class="b1" data-ok="${c.id}">Valider</button><button class="b2" data-no="${c.id}" style="padding:10px 12px">Non</button></div>`).join('')};
+$('reqs').onclick=e=>{const o=e.target.closest('[data-ok]'),n=e.target.closest('[data-no]');if(o){const c=S.c.find(x=>x.id==o.dataset.ok);c.req=0;stamp(c.id)}if(n){const c=S.c.find(x=>x.id==n.dataset.no);c.req=0;msg(c,`${S.m.biz} n'a pas validé ta demande de tampon.`);save();all()}};
+const code=c=>(first(c.name).toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'').slice(0,6)||'AMI')+'-'+String(c.id).slice(-4);
+const news=()=>{const L=S.c.filter(c=>c.pending);$('news').innerHTML=L.map(c=>{const pr=c.par&&S.c.find(x=>x.id==c.par);return `<div class="hit"><b>${esc(c.name)} <span class="tag y">Nouveau</span><br><span class="note">${esc(c.tel)} · ${ago(c.joined||now)}${pr?' · invité par '+esc(first(pr.name)):''}</span></b><button class="b1" data-v="${c.id}">Valider</button><button class="b2" data-x="${c.id}" style="padding:10px 12px">Non</button></div>`}).join('')||'<p class="note">Aucune inscription en attente.</p>'};
+$('news').onclick=e=>{const v=e.target.closest('[data-v]'),x=e.target.closest('[data-x]');
+ if(v){const c=S.c.find(y=>y.id==v.dataset.v);c.pending=false;c.code=code(c);msg(c,`${S.m.biz} a validé ta carte ! ${S.m.n} passages = ${S.m.gift}. Ton code de parrainage : ${c.code}. Partage-le : quand un ami vient pour la 1re fois, vous gagnez chacun 1 tampon.`);save();all();toast(`${first(c.name)} est dans vos clients`)}
+ if(x){const c=S.c.find(y=>y.id==x.dataset.x);msg(c,`${S.m.biz} n'a pas validé ton inscription.`);c.pending=false;c.refused=true;save();all();toast('Inscription refusée')}};
+const hits=()=>{const q=$('q').value.trim().toLowerCase();const L=V().filter(c=>!q||c.name.toLowerCase().includes(q)||c.tel.replace(/\D/g,'').includes(q.replace(/\D/g,'')||'#')).slice(0,6);
+ $('hits').innerHTML=L.map(c=>`<div class="hit"><b>${esc(c.name)}<br><span class="note">${c.st%S.m.n} / ${S.m.n} · ${ago(last(c))}</span></b><button class="b1" data-s="${c.id}">+1 tampon</button></div>`).join('')||'<p class="note">Aucun client trouvé.</p>'};
+$('q').oninput=hits;$('hits').onclick=e=>{const b=e.target.closest('[data-s]');if(b)stamp(b.dataset.s)};
+const rows=()=>{$('rows').innerHTML=V().map(c=>{const d=Math.floor((now-last(c))/day),k=c.st%S.m.n,full=c.st>0&&k==0,lt=d>S.r.relance.days;return `<tr><td><b>${esc(c.name)}</b><br><span class="note">${esc(c.tel)}</span></td><td><div class="bar"><i style="width:${(full?S.m.n:k)/S.m.n*100}%"></i></div><span class="note">${full?S.m.n:k} / ${S.m.n}</span></td><td>${ago(last(c))}</td><td>${full?'<span class="tag y">Récompense</span>':lt?'<span class="tag r">À relancer</span>':'<span class="tag g">Fidèle</span>'}</td><td><a class="wa" href="${wa(c.tel,fill(S.r.relance.txt,c))}" target="_blank" rel="noopener">WhatsApp</a></td></tr>`}).join('')};
+const RL=[['relance','Relance des clients absents','Après {d} jours sans visite'],['fete','Fêtes : Tabaski, Korité, Noël','Le matin de la fête'],['anniv','Anniversaire','Le jour de l\'anniversaire'],['prox','Alerte de proximité','Voir l\'onglet Proximité']];
+const rules=()=>{$('rules').innerHTML=RL.map(([k,t,w])=>`<div class="rule"><div class="tx"><b>${t}</b><div class="note">${w.replace('{d}',`<input data-d="${k}" type="number" min="3" max="90" value="${S.r[k].days||21}" style="width:70px;min-height:36px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 6px">`)}</div><div class="msgp" contenteditable="true" data-t="${k}">${esc(S.r[k].txt)}</div></div><button class="sw ${S.r[k].on?'on':''}" data-k="${k}" aria-label="Activer ${t}"></button></div>`).join('');
+ const due=S.r.relance.on?V().filter(c=>now-last(c)>S.r.relance.days*day):[];$('due').innerHTML=due.map(c=>`<div class="hit"><b>${esc(c.name)}<br><span class="note">${fill(S.r.relance.txt,c)}</span></b><a class="wa" href="${wa(c.tel,fill(S.r.relance.txt,c))}" target="_blank" rel="noopener">Envoyer</a></div>`).join('')||'<p class="note">Personne à relancer aujourd\'hui.</p>'};
+$('rules').onclick=e=>{const b=e.target.closest('.sw');if(b){S.r[b.dataset.k].on=!S.r[b.dataset.k].on;save();rules()}};
+$('rules').addEventListener('input',e=>{const t=e.target;if(t.dataset.t){S.r[t.dataset.t].txt=t.textContent;save()}if(t.dataset.d){S.r.relance.days=Math.max(3,+t.value||21);save();kpi()}});
+$('rules').addEventListener('focusout',()=>{rules()});
+// proximité
+const prox=()=>{const P=S.r.prox;if(P.rad!=100)P.rad=50;$('bell').classList.toggle('on',P.on);$('bst').textContent=P.on?'Alerte activée':'Alerte désactivée';$('bsub').textContent=P.on?`Vos clients reçoivent ce message tout seuls quand ils passent à ${P.rad} m.`:'Touchez la cloche pour activer.';
+ $('rads').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.r==P.rad));$('pmsg').value=P.txt;$('pbiz').textContent=S.m.biz};
+$('bell').onclick=()=>{S.r.prox.on=!S.r.prox.on;save();prox();rules();toast(S.r.prox.on?'Alerte de proximité activée':'Alerte désactivée')};
+$('rads').onclick=e=>{const b=e.target.closest('[data-r]');if(b){S.r.prox.rad=+b.dataset.r;save();prox()}};
+$('pmsg').oninput=e=>{S.r.prox.txt=e.target.value;save()};
+$('sim').onclick=()=>{if(!S.r.prox.on){toast('Activez d\'abord la cloche');return}const c=S.c.find(x=>x.id==S.me)||S.c[0]||{name:'Client',st:3},cu=$('cust'),n=$('pnot');n.classList.remove('on');cu.style.left='92%';cu.style.top='20%';setTimeout(()=>{cu.style.left='62%';cu.style.top='42%'},50);setTimeout(()=>{$('ptxt').textContent=fill(S.r.prox.txt,c);n.classList.add('on');if(c.id){msg(c,fill(S.r.prox.txt,c));save()}},1100)};
+// affiche
+const BASE='https://daarammw.github.io/dellusi/';
+const jlink=()=>{const m=S.m,p={b:m.biz,t:m.type,n:m.n,g:m.gift,c:m.col};return BASE+'#r-'+[...new TextEncoder().encode(JSON.stringify(p))].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const aff=()=>{$('a_biz').textContent=S.m.biz;$('a_rule').textContent=`${S.m.n} passages = ${S.m.gift}`;qr($('qr1'),jlink(),200);$('jl').textContent=jlink()};
+$('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(jlink());toast('Lien copié')}catch(e){toast('Copie impossible ici')}};
+$('burg').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('on')};document.addEventListener('click',e=>{if(!e.target.closest('#menu'))$('menu').classList.remove('on')});
+$('pf_file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=240;const x=c.getContext('2d'),k=Math.max(240/im.width,240/im.height);x.drawImage(im,(240-im.width*k)/2,(240-im.height*k)/2,im.width*k,im.height*k);S.m.logo=c.toDataURL('image/jpeg',.85);save();all();toast('Photo changée')};im.src=r.result};r.readAsDataURL(f)};
+// carte client
+const pick=()=>{const v=$('pick').value;$('pick').innerHTML=S.c.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')||'<option>Aucun client</option>';if(v&&S.c.some(c=>c.id==v))$('pick').value=v;else if(S.me&&S.c.some(c=>c.id==S.me))$('pick').value=S.me;cview()};
+const cview=()=>{const c=S.c.find(x=>x.id==$('pick').value)||S.c[0];$('pend').style.display=c&&c.pending?'':'none';$('ask').style.display=$('parb').style.display=c&&!c.pending&&!c.refused?'':'none';$('pcode').textContent=c&&c.code||'';{const F=c?S.c.filter(x=>x.par==c.id):[],came=F.filter(x=>x.log.length&&!x.pending);$('perf').innerHTML=`<div><b>${F.length}</b><span>amis inscrits</span></div><div><b>${came.length}</b><span>amis venus</span></div><div><b>${came.length}</b><span>tampons gagnés</span></div>`+(F.length?`<ul>${F.map(x=>`<li><span>${esc(first(x.name))}</span><span class="note">${x.pending?'en attente':x.log.length?'venu · +1 tampon':'inscrit'}</span></li>`).join('')}</ul>`:'')}$('ask').disabled=!c||!!c.req;$('ask').style.opacity=c&&c.req?.5:1;$('askn').textContent=c&&c.req?`Demande envoyée à ${S.m.biz}. Vous recevrez un message quand c'est validé.`:'';$('inbox').innerHTML=c&&c.msgs&&c.msgs.length?c.msgs.slice(0,8).map(m=>`<li><b>${esc(S.m.biz)} · ${ago(m.t)}</b>${esc(m.x)}</li>`).join(''):'<li>Aucun message pour le moment.</li>';$('cview').innerHTML=cardHTML(c,true);$('hello').textContent=c?'Bonjour '+first(c.name):'Ma carte';qr($('cview').querySelector('.cq'),'dellusi:'+(c?c.id:'x'),130);$('hist').innerHTML=c?c.log.slice().sort((a,b)=>b-a).map(t=>`<li><span>Passage · +1 tampon</span><span class="note">${new Date(t).toLocaleDateString('fr-FR')}</span></li>`).join('')||'<li>Pas encore de passage</li>':''};
+$('pick').onchange=cview;$('ask').onclick=()=>{const c=S.c.find(x=>x.id==$('pick').value)||S.c[0];if(!c)return;c.req=Date.now();save();all();toast('Demande envoyée')};$('par').onclick=async()=>{const c=S.c.find(x=>x.id==$('pick').value);try{const t=`Viens chez ${S.m.biz} ! Inscris-toi avec mon code ${c.code} et on gagne chacun 1 tampon : ${jlink()}`;if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);toast('Message copié')}catch(e){toast('Copie impossible ici')}};
+const jv=()=>{$('jh').innerHTML=`<i style="background:${S.m.col}">${esc(S.m.biz[0]||'D')}</i>${esc(S.m.biz)}`;$('jrule').textContent=`${S.m.n} passages = ${S.m.gift}. Écrivez vos informations une seule fois.`};
+$('join').onsubmit=e=>{e.preventDefault();const name=$('j_first').value.trim()+' '+$('j_last').value.trim(),c={id:'c'+Date.now(),name,tel:$('j_tel').value.trim(),bd:$('j_bd').value,st:0,log:[],nw:true,joined:Date.now(),msgs:[]};
+ const p=$('j_par').value.trim().toUpperCase(),pc=p&&S.c.find(x=>x.code&&x.code==p);if(pc){c.par=pc.id}c.pending=true;
+ msg(c,`Merci ${first(name)} ! Ta demande est envoyée à ${S.m.biz}. Ta carte s'active dès qu'ils la valident.`);S.c.unshift(c);S.me=c.id;save();e.target.reset();all();location.hash='carte';toast('Demande envoyée')};
+const pf=()=>{const m=S.m,left=Math.min(15,Math.max(0,15-Math.floor((Date.now()-(m.created||Date.now()))/day)));$('pf_trial').textContent=`🎁 Essai gratuit : ${left} jour${left>1?'s':''} restant${left>1?'s':''}`;for(const k of['type','biz','tel','first','last','city','n','gift'])$('pf_'+k).value=m[k]??''};
+$('pf').onsubmit=e=>{e.preventDefault();for(const k of['type','biz','tel','first','last','city','gift'])S.m[k]=$('pf_'+k).value.trim();S.m.n=Math.min(20,Math.max(3,+$('pf_n').value||10));save();all();toast('Informations enregistrées');location.hash='profil'};
+$('out').onclick=()=>{S.out=true;save();all();location.hash='accueil';toast('Déconnecté')};
+$('wipe').onclick=e=>{e.preventDefault();S=sample();save();all();location.hash='accueil';toast('Démo effacée')};
+
+$('lg').onsubmit=e=>{e.preventDefault();const d=$('l_tel').value.replace(/\D/g,'').slice(-9),t=String(S.m.tel||'').replace(/\D/g,'').slice(-9);if(d&&d==t){S.out=false;save();all();$('l_err').textContent='';e.target.reset();location.hash='tableau';route();toast('Bienvenue '+(S.m.first||''))}else $('l_err').textContent='Aucun commerce avec ce numéro. Créez votre compte.'};
+const all=()=>{document.body.classList.toggle('pro',!S.m.sample&&!S.out);document.body.classList.toggle('guest',!!S.m.guest);head();kpi();hits();reqs();news();rows();rules();prox();aff();pick();hero();jv();pf()};
+const route=()=>{let h=(location.hash||'#accueil').slice(1),v=['accueil','inscription','connexion','tableau','carte','rejoindre','profil','infos','messages','proximite','clients','qr'].includes(h)?h:'accueil';if(S.m.guest&&!['rejoindre','carte'].includes(v))v=S.me?'carte':'rejoindre';else if(!S.m.sample&&!S.out&&['accueil','inscription','connexion'].includes(v))v='tableau';else if(S.out&&['tableau','profil','infos','messages','proximite','clients','qr'].includes(v))v='connexion';document.body.classList.toggle('cli',v=='carte'||v=='rejoindre');document.body.classList.toggle('isstart',v=='accueil');document.body.classList.toggle('isauth',v=='connexion'||v=='inscription');if(v=='carte')pick();const ap=['tableau','profil','infos','messages','proximite','clients','qr'].includes(v);document.body.classList.toggle('app',ap);const bv=['infos','messages','proximite'].includes(v)?'profil':v;document.querySelectorAll('.bn a').forEach(a=>a.classList.toggle('on',a.dataset.b==bv));$('menu').classList.remove('on');document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id=='v-'+v));document.querySelectorAll('nav a.t').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+v));scrollTo(0,0)};
+addEventListener('hashchange',route);all();route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#sign input,#sign select,#nc input').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
