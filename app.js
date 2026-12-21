@@ -159,7 +159,7 @@ $('pf').onsubmit = e => { e.preventDefault(); const d = {}; for (const k of ['ty
 const slug = n => String(n).toLowerCase().normalize('NFD').replace(/[^a-z]+/g, '').slice(0, 40);
 const keyOf = (name, tel) => digits(tel) + '-' + slug(name);
 const myKey = sid => { try { return localStorage.getItem('dellusi-me-' + sid) } catch (e) { return null } };
-const jv = () => { $('jh').innerHTML = `<i style="background:${esc(S.m.col)};${S.m.logo ? `background-image:url(${S.m.logo});background-size:cover;color:transparent` : ''}">${esc((S.m.biz[0] || 'D').toUpperCase())}</i>${esc(S.m.biz)}`; $('jrule').textContent = `${S.m.n} passages = ${S.m.gift}. Déjà inscrit ? Écrivez les mêmes nom et numéro pour retrouver votre carte.`; };
+const jv = () => { $('jh').innerHTML = `<i style="background:${esc(S.m.col)};${S.m.logo ? `background-image:url(${S.m.logo});background-size:cover;color:transparent` : ''}">${esc((S.m.biz[0] || 'D').toUpperCase())}</i>${esc(S.m.biz)}`; $('jrule').textContent = `${S.m.n} passages = ${S.m.gift}.`; };
 $('join').onsubmit = async e => {
   e.preventDefault();
   const name = $('j_name').value.trim().replace(/\s+/g, ' '), tel = $('j_tel').value.trim();
