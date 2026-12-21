@@ -142,7 +142,7 @@ body.isstart>nav:first-of-type,body.isauth>nav:first-of-type{display:none}</styl
 <!-- CONNEXION -->
 <section class="view" id="v-connexion"><div class="band"><div class="form">
 <a class="back" href="#accueil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
-<h1>Se connecter</h1><p style="color:var(--mut)">Écrivez le numéro WhatsApp de votre commerce et votre code secret.</p>
+<h1>Se connecter</h1><p style="color:var(--mut)">Écrivez le numéro WhatsApp de votre entreprise et votre code secret.</p>
 <form id="lg" class="f"><label class="w">Numéro WhatsApp<input id="l_tel" inputmode="tel" required placeholder="77 000 00 00"></label><label class="w">Code secret (6 chiffres)<input id="l_pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="current-password"></label>
 <div class="w"><button class="b1" type="submit" style="width:100%">Se connecter</button></div></form>
 <p class="note" id="l_err" style="color:#b0182b;font-weight:700"></p>
@@ -165,16 +165,16 @@ body.isstart>nav:first-of-type,body.isauth>nav:first-of-type{display:none}</styl
 </style>
 <div class="band"><div class="form">
 <a class="back" href="#accueil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
-<h1>Créez votre espace commerçant</h1>
+<h1>Créez votre espace entreprise</h1>
 <p style="color:var(--mut)">Deux minutes. Vous pourrez tout changer plus tard.</p>
 <p style="margin:0 0 12px">Déjà un compte ? <a href="#connexion" style="font-weight:800;color:var(--blue)">Se connecter</a></p>
 <div class="trial">🎁 15 jours d'essai gratuit. Aucun paiement maintenant.</div>
-<div class="steps2"><span id="st1" class="on">1. Mon commerce</span><span id="st2">2. Ma carte</span></div>
+<div class="steps2"><span id="st1" class="on">1. Mon entreprise</span><span id="st2">2. Ma carte</span></div>
 <form id="sign" class="f">
 <div class="w g1" style="display:contents">
-<label class="w">Qu'est-ce que vous vendez ?<select id="s_type"><option>Barbier</option><option>Salon de coiffure</option><option>Café</option><option>Restaurant</option><option>Boutique</option><option>Autre</option></select></label>
-<label class="w">Nom du commerce<input id="s_biz" required placeholder="Teranga Barber"></label>
-<label class="w">Numéro WhatsApp du commerce<input id="s_tel" inputmode="tel" required placeholder="77 000 00 00"></label><label class="w">Choisissez un code secret (6 chiffres)<input id="s_pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="new-password"><span class="note" style="font-weight:400">Il vous servira à vous reconnecter. Ne le donnez à personne.</span></label>
+<label class="w">Votre activité<select id="s_type" required><option value="" disabled selected>Choisissez votre activité</option><optgroup label="Beauté et bien-être"><option>Barbier</option><option>Salon de coiffure</option><option>Institut de beauté</option><option>Onglerie</option><option>Spa et massage</option><option>Maquilleuse</option></optgroup><optgroup label="Restauration"><option>Restaurant</option><option>Fast-food</option><option>Café</option><option>Boulangerie et pâtisserie</option><option>Dibiterie et grillades</option><option>Glacier et jus</option></optgroup><optgroup label="Commerce"><option>Boutique de vêtements</option><option>Chaussures et accessoires</option><option>Cosmétiques et parfums</option><option>Alimentation et supérette</option><option>Téléphonie et accessoires</option><option>Quincaillerie</option><option>Librairie et papeterie</option></optgroup><optgroup label="Services"><option>Pressing et laverie</option><option>Lavage auto</option><option>Couture et tailleur</option><option>Réparation de téléphones</option><option>Garage et mécanique</option><option>Salle de sport</option><option>Impression et cyber</option><option>Photographe</option></optgroup><option>Autre activité</option></select></label>
+<label class="w">Nom de l'entreprise<input id="s_biz" required placeholder="Ex. : Teranga Barber"></label>
+<label class="w">Numéro WhatsApp de l'entreprise<input id="s_tel" inputmode="tel" required placeholder="77 000 00 00"></label><label class="w">Choisissez un code secret (6 chiffres)<input id="s_pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="new-password"><span class="note" style="font-weight:400">Il vous servira à vous reconnecter. Ne le donnez à personne.</span></label>
 <label>Votre prénom<input id="s_first" required></label>
 <label>Votre nom<input id="s_last" required></label>
 <label class="w">Quartier, ville<input id="s_city" placeholder="Parcelles Assainies, Dakar"></label>
@@ -314,9 +314,9 @@ body.isstart>nav:first-of-type,body.isauth>nav:first-of-type{display:none}</styl
 </div></div>
 </section>
 <section class="view" id="v-infos"><div class="band"><div class="in"><a class="back" href="#profil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><h1>Mes informations</h1><form id="pf" class="f">
-<label class="w">Qu'est-ce que vous vendez ?<select id="pf_type"><option>Barbier</option><option>Salon de coiffure</option><option>Café</option><option>Restaurant</option><option>Boutique</option><option>Autre</option></select></label>
-<label class="w">Nom du commerce<input id="pf_biz" required></label>
-<label class="w">Numéro WhatsApp<input id="pf_tel" inputmode="tel" required></label>
+<label class="w">Votre activité<select id="pf_type" required><option value="" disabled selected>Choisissez votre activité</option><optgroup label="Beauté et bien-être"><option>Barbier</option><option>Salon de coiffure</option><option>Institut de beauté</option><option>Onglerie</option><option>Spa et massage</option><option>Maquilleuse</option></optgroup><optgroup label="Restauration"><option>Restaurant</option><option>Fast-food</option><option>Café</option><option>Boulangerie et pâtisserie</option><option>Dibiterie et grillades</option><option>Glacier et jus</option></optgroup><optgroup label="Commerce"><option>Boutique de vêtements</option><option>Chaussures et accessoires</option><option>Cosmétiques et parfums</option><option>Alimentation et supérette</option><option>Téléphonie et accessoires</option><option>Quincaillerie</option><option>Librairie et papeterie</option></optgroup><optgroup label="Services"><option>Pressing et laverie</option><option>Lavage auto</option><option>Couture et tailleur</option><option>Réparation de téléphones</option><option>Garage et mécanique</option><option>Salle de sport</option><option>Impression et cyber</option><option>Photographe</option></optgroup><option>Autre activité</option></select></label>
+<label class="w">Nom de l'entreprise<input id="pf_biz" required></label>
+<label class="w">Numéro WhatsApp de l'entreprise<input id="pf_tel" inputmode="tel" required></label>
 <label>Prénom<input id="pf_first"></label><label>Nom<input id="pf_last"></label>
 <label class="w">Quartier, ville<input id="pf_city"></label>
 <label>Visites pour le cadeau<input id="pf_n" type="number" min="3" max="20"></label>

@@ -56,12 +56,12 @@ $('s_cols').onclick = e => { const b = e.target.closest('button'); if (b) { col 
   const g1 = document.querySelector('.g1'), g2 = document.querySelector('.g2'); let n = 10;
   const up = () => { $('nv').textContent = n; $('s_n').value = n; $('nex').textContent = 'Exemple : à la ' + n + 'e visite, le client reçoit son cadeau.'; };
   $('nm').onclick = () => { n = Math.max(3, n - 1); up(); }; $('np').onclick = () => { n = Math.min(20, n + 1); up(); };
-  $('next1').onclick = () => { for (const i of ['s_biz', 's_tel', 's_pin', 's_first', 's_last']) if (!$(i).reportValidity()) return; g1.style.display = 'none'; g2.style.display = 'contents'; $('st1').className = ''; $('st2').className = 'on'; scrollTo(0, 0); };
+  $('next1').onclick = () => { for (const i of ['s_type', 's_biz', 's_tel', 's_pin', 's_first', 's_last']) if (!$(i).reportValidity()) return; g1.style.display = 'none'; g2.style.display = 'contents'; $('st1').className = ''; $('st2').className = 'on'; scrollTo(0, 0); };
   $('back1').onclick = () => { g2.style.display = 'none'; g1.style.display = 'contents'; $('st2').className = ''; $('st1').className = 'on'; };
   $('sign').addEventListener('reset', () => { n = 10; up(); $('back1').onclick(); });
 })();
 const email = tel => digits(tel) + '@dellusi.app';
-const errFr = e => ({ 'auth/email-already-in-use': 'Ce numéro a déjà un compte. Connectez-vous.', 'auth/wrong-password': 'Numéro ou code secret incorrect.', 'auth/invalid-credential': 'Numéro ou code secret incorrect.', 'auth/user-not-found': 'Aucun commerce avec ce numéro.', 'auth/invalid-login-credentials': 'Numéro ou code secret incorrect.', 'auth/too-many-requests': 'Trop d\'essais. Attendez quelques minutes.', 'auth/network-request-failed': 'Pas de connexion internet.' }[e && e.code] || 'Erreur : ' + (e && e.message || e));
+const errFr = e => ({ 'auth/email-already-in-use': 'Ce numéro a déjà un compte. Connectez-vous.', 'auth/wrong-password': 'Numéro ou code secret incorrect.', 'auth/invalid-credential': 'Numéro ou code secret incorrect.', 'auth/user-not-found': 'Aucune entreprise avec ce numéro.', 'auth/invalid-login-credentials': 'Numéro ou code secret incorrect.', 'auth/too-many-requests': 'Trop d\'essais. Attendez quelques minutes.', 'auth/network-request-failed': 'Pas de connexion internet.' }[e && e.code] || 'Erreur : ' + (e && e.message || e));
 $('sign').onsubmit = async e => {
   e.preventDefault();
   const tel = $('s_tel').value.trim(), pin = $('s_pin').value.trim();
