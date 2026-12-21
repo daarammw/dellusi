@@ -35,7 +35,7 @@ service cloud.firestore {
         allow update: if connecte() && (request.auth.uid == sid
           || (resource.data.status == 'ok'
               && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['req', 'seen'])
-              && request.resource.data.req is int && request.resource.data.seen.size() <= 60)
+              && request.resource.data.req is int && (!('seen' in request.resource.data) || request.resource.data.seen.size() <= 60))
           || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seen'])
               && request.resource.data.seen is list && request.resource.data.seen.size() <= 60));
         allow delete: if connecte() && request.auth.uid == sid;
