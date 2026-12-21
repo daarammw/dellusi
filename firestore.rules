@@ -1,0 +1,40 @@
+rules_version = '2';
+// DELLUSI — règles de sécurité Firestore.
+// À coller dans la console Firebase : Firestore Database → Règles → Publier.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function connecte() { return request.auth != null; }
+    function texte(v, max) { return v is string && v.size() <= max; }
+
+    // Un commerce = un document, dont l'identifiant est l'UID de son propriétaire.
+    match /shops/{sid} {
+      allow read: if connecte();
+      allow create, update: if connecte() && request.auth.uid == sid
+        && request.resource.data.owner == sid
+        && texte(request.resource.data.biz, 80)
+        && request.resource.data.n is int && request.resource.data.n >= 3 && request.resource.data.n <= 20
+        && (!('logo' in request.resource.data) || texte(request.resource.data.logo, 200000));
+      allow delete: if false;
+
+      // Les clients du commerce. Identifiant = UID (anonyme) du client.
+      match /clients/{cid} {
+        // Le commerçant voit tous ses clients ; un client ne voit que sa propre carte.
+        allow read: if connecte() && (request.auth.uid == sid || request.auth.uid == cid);
+        // Le client s'inscrit lui-même, en attente de validation, sans tampon.
+        allow create: if connecte() && request.auth.uid == cid
+          && request.resource.data.keys().hasOnly(['name', 'tel', 'bd', 'parCode', 'status', 'st', 'log', 'code', 'req', 'joined', 'msgs', 'fil'])
+          && request.resource.data.status == 'pending' && request.resource.data.st == 0
+          && request.resource.data.log.size() == 0 && request.resource.data.code == ''
+          && request.resource.data.fil.size() == 0 && request.resource.data.msgs.size() <= 1
+          && texte(request.resource.data.name, 80) && texte(request.resource.data.tel, 30)
+          && texte(request.resource.data.parCode, 20) && texte(request.resource.data.bd, 10);
+        // Le commerçant gère tout ; le client validé peut seulement demander un tampon.
+        allow update: if connecte() && (request.auth.uid == sid
+          || (request.auth.uid == cid && resource.data.status == 'ok'
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['req'])
+              && request.resource.data.req is int));
+        allow delete: if connecte() && request.auth.uid == sid;
+      }
+    }
+  }
+}

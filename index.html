@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dellusi démo</title>
-<meta name="claude:search" content="Démo d'une plateforme de carte de fidélité digitale pour les commerces de quartier : barbiers, salons de coiffure, cafés, boutiques. Le commerçant crée son compte, donne un tampon à chaque passage, voit ses clients et règle des messages automatiques de relance. Le client a une carte à tampons avec QR code dans son téléphone, sans application. Interface bleu et blanc, style application mobile.">
+<title>Dellusi</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -36,7 +36,7 @@ nav .lg i{width:34px;height:34px;border-radius:10px;background:var(--yel);displa
 nav a.t{color:#cfe0ff;text-decoration:none;font-weight:700;font-size:15px;padding:8px 6px}
 body:not(.pro) nav a.p,body.pro nav a.v{display:none}
 body.cli nav a.t{display:none}
-.cbar{display:none;background:var(--yel);color:#07142e;font-weight:700;font-size:14px;padding:10px max(5vw,16px)}.cbar a{color:#07142e;font-weight:900}body.cli .cbar{display:block}body.guest .cbar,body.guest nav{display:none!important}body.pro #pickl{display:none}
+.load{position:fixed;inset:0;z-index:90;background:linear-gradient(165deg,var(--blue),var(--deep));color:#fff;display:grid;place-content:center;justify-items:center;gap:10px;font-weight:700}.load.off{display:none}.cbar{display:none;background:var(--yel);color:#07142e;font-weight:700;font-size:14px;padding:10px max(5vw,16px)}.cbar a{color:#07142e;font-weight:900}body.cli .cbar{display:block}body.guest .cbar,body.guest nav{display:none!important}body.pro #pickl{display:none}
 
 .ah,.bn,.menu{display:none}
 body.app>nav:first-of-type{display:none}
@@ -63,9 +63,9 @@ nav a.t.on{color:#fff;box-shadow:inset 0 -3px 0 var(--yel)}
 </style>
 <nav><a class="lg" href="#accueil"><i>D</i>Dellusi</a><a class="t v" href="#accueil">Accueil</a><a class="t v" href="#inscription">Créer un compte</a><a class="t v" href="#tableau">Voir la démo</a><a class="t p" href="#tableau">Accueil</a><a class="t p" href="#profil">Profil</a></nav>
 <header class="ah"><div class="ahl"><span class="lg2 sm" id="ah_logo"></span><b id="ah_name"></b></div><button class="burg" id="burg" aria-label="Menu" type="button"><i></i><i></i><i></i></button></header>
-<div class="menu" id="menu"><div class="mb"><i>D</i>Dellusi</div><p class="note">Carte de fidélité pour les commerces</p><a href="#rejoindre">Voir comme un client (démo)</a><a href="#accueil" id="m_site">Le site Dellusi</a><button class="b2" id="out" type="button">Se déconnecter</button><a href="#" id="wipe" style="border:0;color:var(--mut);font-size:13px;text-align:center">Démo : tout effacer</a></div>
+<div class="menu" id="menu"><div class="mb"><i>D</i>Dellusi</div><p class="note">Carte de fidélité pour les commerces</p><button class="b2" id="out" type="button">Se déconnecter</button></div>
 <nav class="bn"><a href="#tableau" data-b="tableau"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a><a href="#clients" data-b="clients"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.5 2.4 3.5 5.2"/></svg>Clients</a><a href="#qr" data-b="qr"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Code QR</a><a href="#profil" data-b="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profil</a></nav>
-<div id="cbar" class="cbar">Démo : vous voyez ce que voit votre client. <a href="#tableau">Retour à mon espace</a></div>
+<div id="load" class="load"><div class="slogo">D</div><p id="load_t">Chargement…</p></div>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -142,11 +142,11 @@ body.isstart>nav:first-of-type,body.isauth>nav:first-of-type{display:none}</styl
 <!-- CONNEXION -->
 <section class="view" id="v-connexion"><div class="band"><div class="form">
 <a class="back" href="#accueil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
-<h1>Se connecter</h1><p style="color:var(--mut)">Pas de mot de passe. Écrivez le numéro WhatsApp de votre commerce.</p>
-<form id="lg" class="f"><label class="w">Numéro WhatsApp<input id="l_tel" inputmode="tel" required placeholder="77 000 00 00"></label>
+<h1>Se connecter</h1><p style="color:var(--mut)">Écrivez le numéro WhatsApp de votre commerce et votre code secret.</p>
+<form id="lg" class="f"><label class="w">Numéro WhatsApp<input id="l_tel" inputmode="tel" required placeholder="77 000 00 00"></label><label class="w">Code secret (6 chiffres)<input id="l_pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="current-password"></label>
 <div class="w"><button class="b1" type="submit" style="width:100%">Se connecter</button></div></form>
 <p class="note" id="l_err" style="color:#b0182b;font-weight:700"></p>
-<p class="note">Dans la vraie version, vous recevez un code par WhatsApp pour confirmer.</p>
+<p class="note">Code oublié ? Écrivez au service Dellusi sur WhatsApp.</p>
 <p style="margin-top:18px">Pas encore de compte ? <a href="#inscription" style="font-weight:800;color:var(--blue)">Créer un compte</a></p>
 </div></div></section>
 <!-- INSCRIPTION -->
@@ -174,7 +174,7 @@ body.isstart>nav:first-of-type,body.isauth>nav:first-of-type{display:none}</styl
 <div class="w g1" style="display:contents">
 <label class="w">Qu'est-ce que vous vendez ?<select id="s_type"><option>Barbier</option><option>Salon de coiffure</option><option>Café</option><option>Restaurant</option><option>Boutique</option><option>Autre</option></select></label>
 <label class="w">Nom du commerce<input id="s_biz" required placeholder="Teranga Barber"></label>
-<label class="w">Numéro WhatsApp du commerce<input id="s_tel" inputmode="tel" required placeholder="77 000 00 00"></label>
+<label class="w">Numéro WhatsApp du commerce<input id="s_tel" inputmode="tel" required placeholder="77 000 00 00"></label><label class="w">Choisissez un code secret (6 chiffres)<input id="s_pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="new-password"><span class="note" style="font-weight:400">Il vous servira à vous reconnecter. Ne le donnez à personne.</span></label>
 <label>Votre prénom<input id="s_first" required></label>
 <label>Votre nom<input id="s_last" required></label>
 <label class="w">Quartier, ville<input id="s_city" placeholder="Parcelles Assainies, Dakar"></label>
@@ -336,8 +336,7 @@ body.isstart>nav:first-of-type,body.isauth>nav:first-of-type{display:none}</styl
 <button class="bell" id="bell" type="button"><span class="bi">🔔</span><span><b id="bst"></b><span class="note" id="bsub" style="display:block"></span></span></button>
 <div style="font-weight:700;margin-top:16px">Distance</div><div class="rads" id="rads"><button type="button" data-r="50">50 m</button><button type="button" data-r="100">100 m</button></div>
 <label style="display:block;font-weight:700;margin-top:14px">Message<input id="pmsg" style="width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;margin-top:6px"></label>
-<p class="note" style="margin-top:10px">Dans la version réelle, le message s'affiche tout seul sur le téléphone du client, grâce à sa carte dans Apple Wallet ou Google Wallet. Vous ne faites rien.</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="b2" id="sim">Démo : faire passer un client</button></div>
+<p class="note" style="margin-top:10px">Votre réglage est enregistré. L'envoi automatique près du commerce arrive avec la carte Apple Wallet et Google Wallet (prochaine étape).</p>
 <div class="map" style="margin-top:22px"><div class="shop">D</div><div class="cust" id="cust" style="left:92%;top:20%"></div></div>
 </div>
 <div class="lock"><div style="font-weight:700;opacity:.85">jeudi 8 janvier</div><div style="font-size:64px;font-weight:800">9:41</div><div class="nt" id="pnot"><div style="display:flex;gap:8px;align-items:center;font-weight:800;font-size:14px"><span style="width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px">D</span><span id="pbiz"></span><span style="margin-left:auto;color:#7c8597;font-weight:600">maintenant</span></div><div id="ptxt" style="font-weight:600;font-size:15px;margin-top:6px"></div></div></div>
@@ -347,7 +346,7 @@ body.isstart>nav:first-of-type,body.isauth>nav:first-of-type{display:none}</styl
 <section class="view" id="v-clients"><div class="band"><div class="in"><h1>Clients</h1><div class="blk" id="p-cli"><table class="cl stack"><thead><tr><th>Client</th><th>Tampons</th><th>Dernier passage</th><th>État</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
 </div></div></section>
 <section class="view" id="v-qr"><div class="band"><div class="in"><h1>QR du comptoir</h1><div class="blk" id="p-aff"><div class="aff">
-<div class="poster"><div style="font-weight:900;font-size:26px" id="a_biz"></div><div style="font-weight:700;color:#dbe6ff">Scannez et recevez votre carte de fidélité</div><div class="qr" id="qr1"></div><div style="font-weight:900;font-size:20px;color:var(--yel)" id="a_rule"></div></div><div><h3>À poser sur votre comptoir</h3><p style="color:var(--mut)">Imprimez cette affiche. Le client scanne le QR, écrit son nom et son numéro, et sa carte apparaît.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><p class="note" id="jl" style="word-break:break-all;width:100%;margin:0 0 6px"></p><button class="b2" id="cpy">Copier le lien d'inscription</button><a class="b1" href="#rejoindre" style="text-decoration:none;display:inline-flex;align-items:center">Démo : scanner comme un client</a></div></div></div></div></div></div></section>
+<div class="poster"><div style="font-weight:900;font-size:26px" id="a_biz"></div><div style="font-weight:700;color:#dbe6ff">Scannez et recevez votre carte de fidélité</div><div class="qr" id="qr1"></div><div style="font-weight:900;font-size:20px;color:var(--yel)" id="a_rule"></div></div><div><h3>À poser sur votre comptoir</h3><p style="color:var(--mut)">Imprimez cette affiche. Le client scanne le QR, écrit son nom et son numéro, et sa carte apparaît.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><p class="note" id="jl" style="word-break:break-all;width:100%;margin:0 0 6px"></p><button class="b2" id="cpy">Copier le lien d'inscription</button></div></div></div></div></div></div></section>
 
 <!-- CARTE CLIENT -->
 <section class="view" id="v-carte">
@@ -361,7 +360,7 @@ body.isstart>nav:first-of-type,body.isauth>nav:first-of-type{display:none}</styl
 @media(max-width:760px){.cc{grid-template-columns:1fr}}
 </style>
 <div class="band"><div class="in">
-<label style="font-weight:700" id="pickl">Voir la carte de <select id="pick" style="min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;margin-left:6px"></select></label>
+<select id="pick" hidden></select>
 <div class="cc" style="margin-top:20px">
 <div id="cview"></div>
 <div><h2 style="font-size:clamp(26px,3.5vw,36px)" id="hello">Ma carte</h2><p style="color:var(--mut)">Montrez ce QR à la caisse à chaque passage. Vous recevez un message à chaque tampon.</p><div class="trial" id="pend">⏳ En attente de validation par le commerce. Vous recevrez un message dès que c'est fait.</div><button class="b1" id="ask" style="width:100%;margin-top:6px">Je suis venu aujourd'hui : demander mon tampon</button><p class="note" id="askn" style="margin-top:6px"></p><h3 style="margin-top:20px">Mes messages</h3><ul class="inbox" id="inbox"></ul><h3 style="margin-top:20px">Historique</h3><ul class="hist" id="hist"></ul><div id="parb" class="box" style="margin-top:12px"><h3>Mon code de parrainage</h3><div style="font-size:28px;font-weight:900;letter-spacing:1px;margin:6px 0" id="pcode"></div><p class="note" style="margin-bottom:10px">Un ami entre ce code en s'inscrivant. À son 1er passage, vous gagnez chacun 1 tampon.</p><button class="b1" id="par">Partager mon code</button><div class="perf" id="perf"></div></div></div>
@@ -369,99 +368,12 @@ body.isstart>nav:first-of-type,body.isauth>nav:first-of-type{display:none}</styl
 </div></div>
 </section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>
-{
-const K='dellusi-demo-v1',day=864e5,now=Date.now();
-const COLS=['#0b4dff','#06215f','#0e8a4c','#e5243b','#8a2be2','#c27c0e'];
-const sample=()=>({m:{type:'Barbier',biz:'Teranga Barber',first:'Ibrahima',last:'Ndiaye',tel:'77 000 00 00',city:'Parcelles Assainies, Dakar',n:10,gift:'Une coupe offerte',col:'#0b4dff',sample:true},
- c:[['Modou Diop','77 000 00 01',7,5],['Ibou Sarr','77 000 00 02',2,25],['Awa Fall','77 000 00 03',10,2],['Cheikh Ba','77 000 00 04',4,19],['Fatou Sy','77 000 00 05',1,0]].map(([n,t,s,d],i)=>({id:'c'+i,name:n,tel:t,st:s,log:Array.from({length:s},(_,k)=>now-(d+k*14)*day)})),
- r:{relance:{on:true,days:21,txt:'{prenom}, ça fait longtemps ! On te garde une place cette semaine ?'},fete:{on:true,txt:'Bonne fête {prenom} ! Passe nous voir pour ta coupe.'},anniv:{on:false,txt:'Joyeux anniversaire {prenom} ! Un tampon offert ce mois-ci.'},prox:{on:true,rad:50,txt:'Tu es à côté ! Passe dire bonjour, ta carte a déjà {tampons} tampon(s).'}}});
-let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!S||!S.m)S=sample();
-(()=>{const h=location.hash;if(!h.startsWith('#r-'))return;try{const r=h.slice(3).replace(/-/g,'+').replace(/_/g,'/'),p=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r+'==='.slice((r.length+3)%4)),c=>c.charCodeAt(0))));if(S.m.biz!==p.b){S={m:{type:p.t,biz:p.b,n:+p.n||10,gift:p.g,col:p.c||'#0b4dff',guest:true},c:[],r:sample().r}}}catch(e){}history.replaceState(null,'','#rejoindre')})();
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const first=n=>String(n).split(' ')[0],ago=t=>{const d=Math.floor((Date.now()-t)/day);return d<=0?"aujourd'hui":d==1?'hier':'il y a '+d+' j'};
-const last=c=>c.log.length?Math.max(...c.log):(c.joined||Date.now()),fill=(t,c)=>t.replace('{prenom}',first(c.name)).replace('{tampons}',c.st%S.m.n||(c.st?S.m.n:0));
-const wa=(tel,txt)=>'https://wa.me/221'+String(tel).replace(/\D/g,'').slice(-9)+'?text='+encodeURIComponent(txt);
-const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2200)};
-const cardHTML=(c,big)=>{const n=S.m.n,k=c?c.st%n:0,full=c&&c.st>0&&c.st%n==0;return `<div class="card" style="background:linear-gradient(140deg,${S.m.col},#06215f)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:18px">${esc(S.m.biz)}</b><span style="font-size:13px;opacity:.85">${c?esc(c.name):''}</span></div><div class="stamps">${Array.from({length:n},(_,j)=>`<i class="${full||j<k?'on':''}" style="color:${S.m.col}">${full||j<k?'✓':''}</i>`).join('')}</div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>TAMPONS</span><span>${full?n:k} / ${n}</span></div>${full?`<div style="margin-top:12px;background:var(--yel);color:#07142e;border-radius:14px;padding:10px;text-align:center;font-weight:900">${esc(S.m.gift)} !</div>`:`<div style="margin-top:12px;font-size:14px;opacity:.9">Encore ${n-k} pour : ${esc(S.m.gift)}</div>`}<div class="cq" style="background:#fff;border-radius:14px;padding:10px;margin:14px auto 0;width:${big?150:120}px"></div></div>`};
-const qr=(el,txt,s)=>{el.innerHTML='';try{if(!window.QRCode)throw 0;new QRCode(el,{text:txt,width:s,height:s,colorDark:'#07142e',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.L})}catch(e){el.innerHTML='';el.textContent='QR'}};
-// accueil
-const plans=[['Démarrage','5 000','1 carte, jusqu\'à 200 clients, rappels WhatsApp en un clic'],['Pro','10 000','Messages automatiques, alerte de proximité, parrainage, clients illimités'],['Plusieurs boutiques','25 000','Jusqu\'à 5 points de vente, statistiques par boutique']];
-$('plans').innerHTML=plans.map(([n,p,d],i)=>`<div class="${i==1?'best':''}"><b style="font-size:20px">${n}</b><span class="p">${p} F</span><span>par mois</span><ul>${d.split(', ').map(x=>`<li>${x}</li>`).join('')}</ul><a href="#inscription"><button class="${i==1?'b3':'b1'}" style="width:100%">Commencer</button></a></div>`).join('');
-const hero=()=>{const c=S.c[0]||{id:'demo',name:'Votre client',st:Math.min(3,S.m.n-1),log:[]};$('heroCard').innerHTML=`<div style="color:#fff;font-weight:800;font-size:15px;margin-bottom:10px">Cartes</div>${cardHTML(c)}`;qr($('heroCard').querySelector('.cq'),'dellusi:'+c.id,100)};
-// inscription
-let col=S.m.col;$('s_cols').innerHTML=COLS.map(c=>`<button type="button" data-c="${c}" aria-label="Couleur" style="background:${c}"></button>`).join('');
-const markCol=()=>$('s_cols').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c==col));markCol();
-$('s_cols').onclick=e=>{const b=e.target.closest('button');if(b){col=b.dataset.c;markCol()}};
+<script src="vendor/qrcode.min.js"></script>
+<script src="vendor/firebase-app-compat.js"></script>
+<script src="vendor/firebase-auth-compat.js"></script>
+<script src="vendor/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
 
-(()=>{const g1=document.querySelector('.g1'),g2=document.querySelector('.g2');let n=10;const up=()=>{$('nv').textContent=n;$('s_n').value=n;$('nex').textContent='Exemple : à la '+n+'e visite, le client reçoit son cadeau.'};
-$('nm').onclick=()=>{n=Math.max(3,n-1);up()};$('np').onclick=()=>{n=Math.min(20,n+1);up()};
-$('next1').onclick=()=>{for(const i of['s_biz','s_tel','s_first','s_last'])if(!$(i).reportValidity())return;g1.style.display='none';g2.style.display='contents';$('st1').className='';$('st2').className='on';scrollTo(0,0)};
-$('back1').onclick=()=>{g2.style.display='none';g1.style.display='contents';$('st2').className='';$('st1').className='on'};
-$('sign').addEventListener('reset',()=>{n=10;up();$('back1').onclick()})})();
-$('sign').onsubmit=e=>{e.preventDefault();S={m:{type:$('s_type').value,biz:$('s_biz').value.trim(),first:$('s_first').value.trim(),last:$('s_last').value.trim(),tel:$('s_tel').value.trim(),city:$('s_city').value.trim(),n:+$('s_n').value,gift:$('s_gift').value.trim()||'Un cadeau',col,created:Date.now()},c:[],r:sample().r};S.r.prox.on=false;S.r.prox.rad=50;S.out=false;save();e.target.reset();all();location.hash='tableau';toast('Espace créé ! Essai gratuit : 15 jours')};
-// tableau
-const V=()=>S.c.filter(c=>!c.pending&&!c.refused);
-const kpi=()=>{const w=V().reduce((a,c)=>a+c.log.filter(t=>now-t<7*day).length,0),due=V().filter(c=>now-last(c)>S.r.relance.days*day).length,rw=V().reduce((a,c)=>a+Math.floor(c.st/S.m.n),0);
- $('kpi').innerHTML=[[V().length,'clients'],[w,'tampons cette semaine'],[rw,'récompenses gagnées'],[due,'à relancer']].map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('')};
-const logo=el=>{el.style.backgroundImage=S.m.logo?`url(${S.m.logo})`:'';el.style.backgroundColor=S.m.col;el.textContent=S.m.logo?'':(S.m.biz[0]||'D').toUpperCase()};
-const head=()=>{$('ah_name').textContent=S.m.biz;logo($('ah_logo'));logo($('pf_logo'));$('pc_name').textContent=S.m.biz;$('pc_sub').textContent=[S.m.type,S.m.city].filter(Boolean).join(' · ');$('m_site').style.display=S.m.sample?'':'none';$('t_name').textContent=S.m.biz;$('t_sub').textContent=`${S.m.type} · ${S.m.city||''}${S.m.sample?' · exemple de démo':''}`};
-const msg=(c,t)=>{(c.msgs=c.msgs||[]).unshift({t:Date.now(),x:t})};
-const stamp=id=>{const c=S.c.find(x=>x.id==id);if(c.par&&!c.log.length){const pr=S.c.find(x=>x.id==c.par);if(pr){c.st++;pr.st++;pr.log.push(Date.now());msg(pr,`Ton ami ${first(c.name)} est venu chez ${S.m.biz} avec ton code : +1 tampon pour toi !`)}}c.st++;c.log.push(Date.now());c.nw=false;const k=c.st%S.m.n,full=k==0;
- msg(c,full?`Bravo ${first(c.name)} ! Ta carte est pleine : ${S.m.gift}. Montre ce message à ${S.m.biz}.`:`+1 tampon chez ${S.m.biz} ! Tu as ${k}/${S.m.n}. Encore ${S.m.n-k} pour : ${S.m.gift}.`);
- save();all();toast(`Tampon donné. Message envoyé à ${first(c.name)}`)};
-const reqs=()=>{const L=V().filter(c=>c.req);$('reqb').style.display=L.length?'':'none';$('reqs').innerHTML=L.map(c=>`<div class="hit"><b>${esc(c.name)}<br><span class="note">${c.st%S.m.n} / ${S.m.n} · demandé ${ago(c.req)}</span></b><button class="b1" data-ok="${c.id}">Valider</button><button class="b2" data-no="${c.id}" style="padding:10px 12px">Non</button></div>`).join('')};
-$('reqs').onclick=e=>{const o=e.target.closest('[data-ok]'),n=e.target.closest('[data-no]');if(o){const c=S.c.find(x=>x.id==o.dataset.ok);c.req=0;stamp(c.id)}if(n){const c=S.c.find(x=>x.id==n.dataset.no);c.req=0;msg(c,`${S.m.biz} n'a pas validé ta demande de tampon.`);save();all()}};
-const code=c=>(first(c.name).toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'').slice(0,6)||'AMI')+'-'+String(c.id).slice(-4);
-const news=()=>{const L=S.c.filter(c=>c.pending);$('news').innerHTML=L.map(c=>{const pr=c.par&&S.c.find(x=>x.id==c.par);return `<div class="hit"><b>${esc(c.name)} <span class="tag y">Nouveau</span><br><span class="note">${esc(c.tel)} · ${ago(c.joined||now)}${pr?' · invité par '+esc(first(pr.name)):''}</span></b><button class="b1" data-v="${c.id}">Valider</button><button class="b2" data-x="${c.id}" style="padding:10px 12px">Non</button></div>`}).join('')||'<p class="note">Aucune inscription en attente.</p>'};
-$('news').onclick=e=>{const v=e.target.closest('[data-v]'),x=e.target.closest('[data-x]');
- if(v){const c=S.c.find(y=>y.id==v.dataset.v);c.pending=false;c.code=code(c);msg(c,`${S.m.biz} a validé ta carte ! ${S.m.n} passages = ${S.m.gift}. Ton code de parrainage : ${c.code}. Partage-le : quand un ami vient pour la 1re fois, vous gagnez chacun 1 tampon.`);save();all();toast(`${first(c.name)} est dans vos clients`)}
- if(x){const c=S.c.find(y=>y.id==x.dataset.x);msg(c,`${S.m.biz} n'a pas validé ton inscription.`);c.pending=false;c.refused=true;save();all();toast('Inscription refusée')}};
-const hits=()=>{const q=$('q').value.trim().toLowerCase();const L=V().filter(c=>!q||c.name.toLowerCase().includes(q)||c.tel.replace(/\D/g,'').includes(q.replace(/\D/g,'')||'#')).slice(0,6);
- $('hits').innerHTML=L.map(c=>`<div class="hit"><b>${esc(c.name)}<br><span class="note">${c.st%S.m.n} / ${S.m.n} · ${ago(last(c))}</span></b><button class="b1" data-s="${c.id}">+1 tampon</button></div>`).join('')||'<p class="note">Aucun client trouvé.</p>'};
-$('q').oninput=hits;$('hits').onclick=e=>{const b=e.target.closest('[data-s]');if(b)stamp(b.dataset.s)};
-const rows=()=>{$('rows').innerHTML=V().map(c=>{const d=Math.floor((now-last(c))/day),k=c.st%S.m.n,full=c.st>0&&k==0,lt=d>S.r.relance.days;return `<tr><td><b>${esc(c.name)}</b><br><span class="note">${esc(c.tel)}</span></td><td><div class="bar"><i style="width:${(full?S.m.n:k)/S.m.n*100}%"></i></div><span class="note">${full?S.m.n:k} / ${S.m.n}</span></td><td>${ago(last(c))}</td><td>${full?'<span class="tag y">Récompense</span>':lt?'<span class="tag r">À relancer</span>':'<span class="tag g">Fidèle</span>'}</td><td><a class="wa" href="${wa(c.tel,fill(S.r.relance.txt,c))}" target="_blank" rel="noopener">WhatsApp</a></td></tr>`}).join('')};
-const RL=[['relance','Relance des clients absents','Après {d} jours sans visite'],['fete','Fêtes : Tabaski, Korité, Noël','Le matin de la fête'],['anniv','Anniversaire','Le jour de l\'anniversaire'],['prox','Alerte de proximité','Voir l\'onglet Proximité']];
-const rules=()=>{$('rules').innerHTML=RL.map(([k,t,w])=>`<div class="rule"><div class="tx"><b>${t}</b><div class="note">${w.replace('{d}',`<input data-d="${k}" type="number" min="3" max="90" value="${S.r[k].days||21}" style="width:70px;min-height:36px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 6px">`)}</div><div class="msgp" contenteditable="true" data-t="${k}">${esc(S.r[k].txt)}</div></div><button class="sw ${S.r[k].on?'on':''}" data-k="${k}" aria-label="Activer ${t}"></button></div>`).join('');
- const due=S.r.relance.on?V().filter(c=>now-last(c)>S.r.relance.days*day):[];$('due').innerHTML=due.map(c=>`<div class="hit"><b>${esc(c.name)}<br><span class="note">${fill(S.r.relance.txt,c)}</span></b><a class="wa" href="${wa(c.tel,fill(S.r.relance.txt,c))}" target="_blank" rel="noopener">Envoyer</a></div>`).join('')||'<p class="note">Personne à relancer aujourd\'hui.</p>'};
-$('rules').onclick=e=>{const b=e.target.closest('.sw');if(b){S.r[b.dataset.k].on=!S.r[b.dataset.k].on;save();rules()}};
-$('rules').addEventListener('input',e=>{const t=e.target;if(t.dataset.t){S.r[t.dataset.t].txt=t.textContent;save()}if(t.dataset.d){S.r.relance.days=Math.max(3,+t.value||21);save();kpi()}});
-$('rules').addEventListener('focusout',()=>{rules()});
-// proximité
-const prox=()=>{const P=S.r.prox;if(P.rad!=100)P.rad=50;$('bell').classList.toggle('on',P.on);$('bst').textContent=P.on?'Alerte activée':'Alerte désactivée';$('bsub').textContent=P.on?`Vos clients reçoivent ce message tout seuls quand ils passent à ${P.rad} m.`:'Touchez la cloche pour activer.';
- $('rads').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.r==P.rad));$('pmsg').value=P.txt;$('pbiz').textContent=S.m.biz};
-$('bell').onclick=()=>{S.r.prox.on=!S.r.prox.on;save();prox();rules();toast(S.r.prox.on?'Alerte de proximité activée':'Alerte désactivée')};
-$('rads').onclick=e=>{const b=e.target.closest('[data-r]');if(b){S.r.prox.rad=+b.dataset.r;save();prox()}};
-$('pmsg').oninput=e=>{S.r.prox.txt=e.target.value;save()};
-$('sim').onclick=()=>{if(!S.r.prox.on){toast('Activez d\'abord la cloche');return}const c=S.c.find(x=>x.id==S.me)||S.c[0]||{name:'Client',st:3},cu=$('cust'),n=$('pnot');n.classList.remove('on');cu.style.left='92%';cu.style.top='20%';setTimeout(()=>{cu.style.left='62%';cu.style.top='42%'},50);setTimeout(()=>{$('ptxt').textContent=fill(S.r.prox.txt,c);n.classList.add('on');if(c.id){msg(c,fill(S.r.prox.txt,c));save()}},1100)};
-// affiche
-const BASE='https://daarammw.github.io/dellusi/';
-const jlink=()=>{const m=S.m,p={b:m.biz,t:m.type,n:m.n,g:m.gift,c:m.col};return BASE+'#r-'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(p)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
-const aff=()=>{$('a_biz').textContent=S.m.biz;$('a_rule').textContent=`${S.m.n} passages = ${S.m.gift}`;qr($('qr1'),jlink(),200);$('jl').textContent=jlink()};
-$('cpy').onclick=async()=>{try{await navigator.clipboard.writeText(jlink());toast('Lien copié')}catch(e){toast('Copie impossible ici')}};
-$('burg').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('on')};document.addEventListener('click',e=>{if(!e.target.closest('#menu'))$('menu').classList.remove('on')});
-$('pf_file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=240;const x=c.getContext('2d'),k=Math.max(240/im.width,240/im.height);x.drawImage(im,(240-im.width*k)/2,(240-im.height*k)/2,im.width*k,im.height*k);S.m.logo=c.toDataURL('image/jpeg',.85);save();all();toast('Photo changée')};im.src=r.result};r.readAsDataURL(f)};
-// carte client
-const pick=()=>{const v=$('pick').value;$('pick').innerHTML=S.c.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')||'<option>Aucun client</option>';if(v&&S.c.some(c=>c.id==v))$('pick').value=v;else if(S.me&&S.c.some(c=>c.id==S.me))$('pick').value=S.me;cview()};
-const cview=()=>{const c=S.c.find(x=>x.id==$('pick').value)||S.c[0];$('pend').style.display=c&&c.pending?'':'none';$('ask').style.display=$('parb').style.display=c&&!c.pending&&!c.refused?'':'none';$('pcode').textContent=c&&c.code||'';{const F=c?S.c.filter(x=>x.par==c.id):[],came=F.filter(x=>x.log.length&&!x.pending);$('perf').innerHTML=`<div><b>${F.length}</b><span>amis inscrits</span></div><div><b>${came.length}</b><span>amis venus</span></div><div><b>${came.length}</b><span>tampons gagnés</span></div>`+(F.length?`<ul>${F.map(x=>`<li><span>${esc(first(x.name))}</span><span class="note">${x.pending?'en attente':x.log.length?'venu · +1 tampon':'inscrit'}</span></li>`).join('')}</ul>`:'')}$('ask').disabled=!c||!!c.req;$('ask').style.opacity=c&&c.req?.5:1;$('askn').textContent=c&&c.req?`Demande envoyée à ${S.m.biz}. Vous recevrez un message quand c'est validé.`:'';$('inbox').innerHTML=c&&c.msgs&&c.msgs.length?c.msgs.slice(0,8).map(m=>`<li><b>${esc(S.m.biz)} · ${ago(m.t)}</b>${esc(m.x)}</li>`).join(''):'<li>Aucun message pour le moment.</li>';$('cview').innerHTML=cardHTML(c,true);$('hello').textContent=c?'Bonjour '+first(c.name):'Ma carte';qr($('cview').querySelector('.cq'),'dellusi:'+(c?c.id:'x'),130);$('hist').innerHTML=c?c.log.slice().sort((a,b)=>b-a).map(t=>`<li><span>Passage · +1 tampon</span><span class="note">${new Date(t).toLocaleDateString('fr-FR')}</span></li>`).join('')||'<li>Pas encore de passage</li>':''};
-$('pick').onchange=cview;$('ask').onclick=()=>{const c=S.c.find(x=>x.id==$('pick').value)||S.c[0];if(!c)return;c.req=Date.now();save();all();toast('Demande envoyée')};$('par').onclick=async()=>{const c=S.c.find(x=>x.id==$('pick').value);try{const t=`Viens chez ${S.m.biz} ! Inscris-toi avec mon code ${c.code} et on gagne chacun 1 tampon : ${jlink()}`;if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);toast('Message copié')}catch(e){toast('Copie impossible ici')}};
-const jv=()=>{$('jh').innerHTML=`<i style="background:${S.m.col}">${esc(S.m.biz[0]||'D')}</i>${esc(S.m.biz)}`;$('jrule').textContent=`${S.m.n} passages = ${S.m.gift}. Écrivez vos informations une seule fois.`};
-$('join').onsubmit=e=>{e.preventDefault();const name=$('j_first').value.trim()+' '+$('j_last').value.trim(),c={id:'c'+Date.now(),name,tel:$('j_tel').value.trim(),bd:$('j_bd').value,st:0,log:[],nw:true,joined:Date.now(),msgs:[]};
- const p=$('j_par').value.trim().toUpperCase(),pc=p&&S.c.find(x=>x.code&&x.code==p);if(pc){c.par=pc.id}c.pending=true;
- msg(c,`Merci ${first(name)} ! Ta demande est envoyée à ${S.m.biz}. Ta carte s'active dès qu'ils la valident.`);S.c.unshift(c);S.me=c.id;save();e.target.reset();all();location.hash='carte';toast('Demande envoyée')};
-const pf=()=>{const m=S.m,left=Math.min(15,Math.max(0,15-Math.floor((Date.now()-(m.created||Date.now()))/day)));$('pf_trial').textContent=`🎁 Essai gratuit : ${left} jour${left>1?'s':''} restant${left>1?'s':''}`;for(const k of['type','biz','tel','first','last','city','n','gift'])$('pf_'+k).value=m[k]??''};
-$('pf').onsubmit=e=>{e.preventDefault();for(const k of['type','biz','tel','first','last','city','gift'])S.m[k]=$('pf_'+k).value.trim();S.m.n=Math.min(20,Math.max(3,+$('pf_n').value||10));save();all();toast('Informations enregistrées');location.hash='profil'};
-$('out').onclick=()=>{S.out=true;save();all();location.hash='accueil';toast('Déconnecté')};
-$('wipe').onclick=e=>{e.preventDefault();S=sample();save();all();location.hash='accueil';toast('Démo effacée')};
-
-$('lg').onsubmit=e=>{e.preventDefault();const d=$('l_tel').value.replace(/\D/g,'').slice(-9),t=String(S.m.tel||'').replace(/\D/g,'').slice(-9);if(d&&d==t){S.out=false;save();all();$('l_err').textContent='';e.target.reset();location.hash='tableau';route();toast('Bienvenue '+(S.m.first||''))}else $('l_err').textContent='Aucun commerce avec ce numéro. Créez votre compte.'};
-const all=()=>{try{document.body.classList.toggle('pro',!S.m.sample&&!S.out)}catch(e){console.error(e)};try{document.body.classList.toggle('guest',!!S.m.guest)}catch(e){console.error(e)};try{head()}catch(e){console.error(e)};try{kpi()}catch(e){console.error(e)};try{hits()}catch(e){console.error(e)};try{reqs()}catch(e){console.error(e)};try{news()}catch(e){console.error(e)};try{rows()}catch(e){console.error(e)};try{rules()}catch(e){console.error(e)};try{prox()}catch(e){console.error(e)};try{aff()}catch(e){console.error(e)};try{pick()}catch(e){console.error(e)};try{hero()}catch(e){console.error(e)};try{jv()}catch(e){console.error(e)};try{pf()}catch(e){console.error(e)}};
-const route=()=>{let h=(location.hash||'#accueil').slice(1),v=['accueil','inscription','connexion','tableau','carte','rejoindre','profil','infos','messages','proximite','clients','qr'].includes(h)?h:'accueil';if(S.m.guest&&!['rejoindre','carte'].includes(v))v=S.me?'carte':'rejoindre';else if(!S.m.sample&&!S.out&&['accueil','inscription','connexion'].includes(v))v='tableau';else if(S.out&&['tableau','profil','infos','messages','proximite','clients','qr'].includes(v))v='connexion';document.body.classList.toggle('cli',v=='carte'||v=='rejoindre');document.body.classList.toggle('isstart',v=='accueil');document.body.classList.toggle('isauth',v=='connexion'||v=='inscription');if(v=='carte')pick();const ap=['tableau','profil','infos','messages','proximite','clients','qr'].includes(v);document.body.classList.toggle('app',ap);const bv=['infos','messages','proximite'].includes(v)?'profil':v;document.querySelectorAll('.bn a').forEach(a=>a.classList.toggle('on',a.dataset.b==bv));$('menu').classList.remove('on');document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id=='v-'+v));document.querySelectorAll('nav a.t').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+v));scrollTo(0,0)};
-addEventListener('hashchange',route);all();route();
-}
-</script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#sign input,#sign select,#nc input').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
