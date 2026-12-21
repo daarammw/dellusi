@@ -176,6 +176,21 @@ $('join').onsubmit = async e => {
   } catch (er) { toast(errFr(er)); }
   loading(false);
 };
+$('jtabs').onclick = e => { const b = e.target.closest('[data-j]'); if (!b) return; $('jtabs').querySelectorAll('button').forEach(x => x.classList.toggle('on', x == b)); $('join').hidden = b.dataset.j != 'new'; $('jlog').hidden = b.dataset.j != 'log'; $('l2_err').textContent = ''; };
+$('jlog').onsubmit = async e => {
+  e.preventDefault(); $('l2_err').textContent = '';
+  const name = $('l2_name').value.trim().replace(/\s+/g, ' '), tel = $('l2_tel').value.trim();
+  if (digits(tel).length < 9) return ($('l2_err').textContent = 'Numéro WhatsApp incomplet');
+  loading(true, 'Recherche de votre carte…');
+  try {
+    if (!auth.currentUser) await auth.signInAnonymously();
+    const key = keyOf(name, tel), d = await cliRef(SID, key).get();
+    if (!d.exists) { loading(false); $('l2_err').textContent = 'Aucune carte avec ce nom et ce numéro. Vérifiez l\'orthographe, ou choisissez « Première visite ».'; return; }
+    ME = key; try { localStorage.setItem('dellusi-me-' + SID, key) } catch (e) {}
+    e.target.reset(); stop(); startClient(SID); toast('Bon retour ' + first(d.data().name) + ' !');
+  } catch (er) { loading(false); $('l2_err').textContent = errFr(er); }
+};
+$('cout').onclick = () => { try { localStorage.removeItem('dellusi-me-' + SID) } catch (e) {} ME = null; stop(); startClient(SID); toast('Déconnecté de ce téléphone'); };
 const cview = () => {
   const c = S.c[0]; if (!c) return;
   const ok = c.status == 'ok';

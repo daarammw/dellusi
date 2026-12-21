@@ -65,7 +65,7 @@ nav a.t.on{color:#fff;box-shadow:inset 0 -3px 0 var(--yel)}
 <header class="ah"><div class="ahl"><span class="lg2 sm" id="ah_logo"></span><b id="ah_name"></b></div><button class="burg" id="burg" aria-label="Menu" type="button"><i></i><i></i><i></i></button></header>
 <div class="menu" id="menu"><div class="mb"><i>D</i>Dellusi</div><p class="note">Carte de fidélité pour les commerces</p><button class="b2" id="out" type="button">Se déconnecter</button></div>
 <nav class="bn"><a href="#tableau" data-b="tableau"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a><a href="#clients" data-b="clients"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.5 2.4 3.5 5.2"/></svg>Clients</a><a href="#qr" data-b="qr"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Code QR</a><a href="#profil" data-b="profil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profil</a></nav>
-<div id="load" class="load"><div class="slogo">D</div><p id="load_t">Chargement…</p></div>
+<div id="load" class="load"><div class="slogo">D</div><p id="load_t" style="text-align:center;padding:0 24px;max-width:420px">Chargement…</p></div>
 
 <!-- ACCUEIL -->
 <section class="view" id="v-accueil">
@@ -287,16 +287,25 @@ body>nav:first-of-type{display:none!important}body.isstart>nav:first-of-type,bod
 <div class="jh" id="jh"></div>
 <h1 style="margin-top:18px">Votre carte de fidélité</h1>
 <p style="color:var(--mut)" id="jrule"></p>
+<div class="jtabs" id="jtabs"><button type="button" data-j="new" class="on">Première visite</button><button type="button" data-j="log">Déjà inscrit</button></div>
+<form id="jlog" class="f" hidden>
+<p class="w note" style="margin:0">Écrivez le même nom et le même numéro qu'à votre inscription.</p>
+<label class="w">Prénom et nom<input id="l2_name" required maxlength="70" autocomplete="name" placeholder="Ex. : Moussa Fall"></label>
+<label class="w">Numéro WhatsApp<input id="l2_tel" inputmode="tel" maxlength="20" required placeholder="77 000 00 00"></label>
+<div class="w"><button class="b1" type="submit" style="width:100%">Se connecter à ma carte</button></div>
+<p class="w note" id="l2_err" style="color:#b0182b;font-weight:700;margin:0"></p>
+</form>
 <form id="join" class="f">
 <label class="w">Prénom et nom<input id="j_name" required maxlength="70" autocomplete="name" placeholder="Ex. : Moussa Fall"></label>
 <label class="w">Numéro WhatsApp<input id="j_tel" inputmode="tel" maxlength="20" required placeholder="77 000 00 00"></label>
 <label class="w">Date d'anniversaire (facultatif)<input id="j_bd" type="date"></label>
 <label class="w">Code de parrainage d'un ami (facultatif)<input id="j_par" maxlength="20" placeholder="MOUSSA-1234" autocapitalize="characters"></label>
-<div class="w"><button class="b1" type="submit" style="width:100%">Recevoir ma carte</button></div>
+<div class="w"><button class="b1" type="submit" style="width:100%">Créer ma carte</button></div>
 </form>
 <p class="note" style="margin-top:12px">C'est gratuit. Vos informations restent chez ce commerce.</p>
 </div></div>
 <style>.perf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}.perf div{background:var(--bg);border-radius:14px;padding:12px;text-align:center}.perf b{display:block;font-size:26px;font-weight:900;color:var(--blue)}.perf span{font-size:13px;color:var(--mut)}.perf ul{grid-column:1/-1;list-style:none;padding:0;margin:4px 0 0}.perf li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.jtabs{display:flex;gap:8px;margin:18px 0 4px;background:var(--soft);border-radius:16px;padding:5px}.jtabs button{flex:1;background:transparent;color:var(--ink)}.jtabs button.on{background:var(--blue);color:#fff}
 .jh{display:flex;align-items:center;gap:12px;font-weight:900;font-size:22px}.jh i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-style:normal}
 .inbox{list-style:none;padding:0;margin:10px 0}.inbox li{background:var(--soft);border-radius:16px;padding:12px 14px;margin-bottom:8px}.inbox li b{display:block;font-size:13px;color:var(--mut)}</style>
 </section>
@@ -365,7 +374,7 @@ body>nav:first-of-type{display:none!important}body.isstart>nav:first-of-type,bod
 <select id="pick" hidden></select>
 <div class="cc" style="margin-top:20px">
 <div id="cview"></div>
-<div><h2 style="font-size:clamp(26px,3.5vw,36px)" id="hello">Ma carte</h2><p style="color:var(--mut)">Montrez ce QR à la caisse à chaque passage. Vous recevez un message à chaque tampon.</p><div class="trial" id="pend">⏳ En attente de validation par le commerce. Vous recevrez un message dès que c'est fait.</div><button class="b1" id="ask" style="width:100%;margin-top:6px">Je suis venu aujourd'hui : demander mon tampon</button><p class="note" id="askn" style="margin-top:6px"></p><h3 style="margin-top:20px">Mes messages</h3><ul class="inbox" id="inbox"></ul><h3 style="margin-top:20px">Historique</h3><ul class="hist" id="hist"></ul><div id="parb" class="box" style="margin-top:12px"><h3>Mon code de parrainage</h3><div style="font-size:28px;font-weight:900;letter-spacing:1px;margin:6px 0" id="pcode"></div><p class="note" style="margin-bottom:10px">Un ami entre ce code en s'inscrivant. À son 1er passage, vous gagnez chacun 1 tampon.</p><button class="b1" id="par">Partager mon code</button><div class="perf" id="perf"></div></div></div>
+<div><h2 style="font-size:clamp(26px,3.5vw,36px)" id="hello">Ma carte</h2><p style="color:var(--mut)">Montrez ce QR à la caisse à chaque passage. Vous recevez un message à chaque tampon.</p><div class="trial" id="pend">⏳ En attente de validation par le commerce. Vous recevrez un message dès que c'est fait.</div><button class="b1" id="ask" style="width:100%;margin-top:6px">Je suis venu aujourd'hui : demander mon tampon</button><p class="note" id="askn" style="margin-top:6px"></p><h3 style="margin-top:20px">Mes messages</h3><ul class="inbox" id="inbox"></ul><h3 style="margin-top:20px">Historique</h3><ul class="hist" id="hist"></ul><button class="b2" id="cout" type="button" style="width:100%;margin-top:22px">Se déconnecter de ce téléphone</button><div id="parb" class="box" style="margin-top:12px"><h3>Mon code de parrainage</h3><div style="font-size:28px;font-weight:900;letter-spacing:1px;margin:6px 0" id="pcode"></div><p class="note" style="margin-bottom:10px">Un ami entre ce code en s'inscrivant. À son 1er passage, vous gagnez chacun 1 tampon.</p><button class="b1" id="par">Partager mon code</button><div class="perf" id="perf"></div></div></div>
 </div>
 </div></div>
 </section>
@@ -374,9 +383,9 @@ body>nav:first-of-type{display:none!important}body.isstart>nav:first-of-type,bod
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="icons.js?v=8"></script>
-<script src="config.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="icons.js?v=9"></script>
+<script src="config.js?v=9"></script>
+<script src="app.js?v=9"></script>
 
 </body>
 </html>
