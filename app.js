@@ -106,25 +106,18 @@ async function stamp(id) {
   const c = S.c.find(x => x.id == id); if (!c) return;
   const now = Date.now(), b = db.batch();
   let st = c.st + 1;
-  if (c.parCode && !(c.log || []).length) {
-    const pr = V().find(x => x.code == c.parCode);
-    if (pr) {
-      st++;
-      const fil = (pr.fil || []).map(f => f.id == c.id ? { ...f, s: 'venu' } : f);
-      b.update(cliRef(SID, pr.id), { st: pr.st + 1, log: [...(pr.log || []), now], fil, msgs: push(pr, `Ton ami ${first(c.name)} est venu chez ${S.m.biz} avec ton code : +1 tampon pour toi !`) });
-    }
-  }
   const k = st % S.m.n, full = k == 0;
   b.update(cliRef(SID, c.id), { st, req: 0, log: [...(c.log || []), now], msgs: push(c, full ? `Bravo ${first(c.name)} ! Ta carte est pleine : ${S.m.gift}. Montre ce message à ${S.m.biz}.` : `+1 tampon chez ${S.m.biz} ! Tu as ${k}/${S.m.n}. Encore ${S.m.n - k} pour : ${S.m.gift}.`) });
   try { await b.commit(); toast(`Tampon donné. Message envoyé à ${first(c.name)}`); } catch (er) { toast(errFr(er)); }
 }
 async function validate(id) {
   const c = S.c.find(x => x.id == id); if (!c) return;
-  const cd = code(c), b = db.batch();
-  b.update(cliRef(SID, id), { status: 'ok', code: cd, msgs: push(c, `${S.m.biz} a validé ta carte ! ${S.m.n} passages = ${S.m.gift}. Ton code de parrainage : ${cd}. Partage-le : quand un ami vient pour la 1re fois, vous gagnez chacun 1 tampon.`) });
+  const cd = code(c), b = db.batch(), now = Date.now();
   const pr = c.parCode && V().find(x => x.code == c.parCode);
-  if (pr) b.update(cliRef(SID, pr.id), { fil: [...(pr.fil || []).filter(f => f.id != id), { id, n: first(c.name), s: 'inscrit' }] });
-  try { await b.commit(); toast(`${first(c.name)} est dans vos clients`); } catch (er) { toast(errFr(er)); }
+  const st = pr ? 2 : 1;
+  b.update(cliRef(SID, id), { status: 'ok', code: cd, st, log: [now], msgs: push(c, `Bienvenue chez ${S.m.biz} ! Ta carte est validée et tu as déjà ${st} tampon${st > 1 ? 's' : ''}${pr ? ' (dont 1 offert grâce à ton ami ' + first(pr.name) + ')' : ''}. ${S.m.n} passages = ${S.m.gift}. Ton code de parrainage : ${cd}. Partage-le : quand un ami s'inscrit avec, vous gagnez chacun 1 tampon.`) });
+  if (pr) b.update(cliRef(SID, pr.id), { st: pr.st + 1, log: [...(pr.log || []), now], fil: [...(pr.fil || []).filter(f => f.id != id), { id, n: first(c.name), s: 'venu' }], msgs: push(pr, `Ton ami ${first(c.name)} s'est inscrit chez ${S.m.biz} avec ton code : +1 tampon pour toi !`) });
+  try { await b.commit(); toast(`${first(c.name)} est dans vos clients : 1er tampon donné`); } catch (er) { toast(errFr(er)); }
 }
 const refuse = id => { const c = S.c.find(x => x.id == id); upd(id, { status: 'no', msgs: push(c, `${S.m.biz} n'a pas validé ton inscription.`) }).then(() => toast('Inscription refusée'), er => toast(errFr(er))); };
 const reqNo = id => { const c = S.c.find(x => x.id == id); upd(id, { req: 0, msgs: push(c, `${S.m.biz} n'a pas validé ta demande de tampon.`) }).catch(er => toast(errFr(er))); };
@@ -162,17 +155,24 @@ $('pf_tel').readOnly = true; $('pf_tel').title = 'Le numéro sert à la connexio
 $('pf').onsubmit = e => { e.preventDefault(); const d = {}; for (const k of ['type', 'biz', 'first', 'last', 'city', 'gift']) d[k] = $('pf_' + k).value.trim(); d.n = Math.min(20, Math.max(3, +$('pf_n').value || 10)); shopUpd(d).then(() => { toast('Informations enregistrées'); location.hash = 'profil'; }); };
 
 // ---------- client ----------
-const jv = () => { $('jh').innerHTML = `<i style="background:${esc(S.m.col)};${S.m.logo ? `background-image:url(${S.m.logo});background-size:cover;color:transparent` : ''}">${esc((S.m.biz[0] || 'D').toUpperCase())}</i>${esc(S.m.biz)}`; $('jrule').textContent = `${S.m.n} passages = ${S.m.gift}. Écrivez vos informations une seule fois.`; };
+// Identifiant de la carte = numéro + prénom et nom : le client la retrouve sur n'importe quel téléphone.
+const slug = n => String(n).toLowerCase().normalize('NFD').replace(/[^a-z]+/g, '').slice(0, 40);
+const keyOf = (name, tel) => digits(tel) + '-' + slug(name);
+const myKey = sid => { try { return localStorage.getItem('dellusi-me-' + sid) } catch (e) { return null } };
+const jv = () => { $('jh').innerHTML = `<i style="background:${esc(S.m.col)};${S.m.logo ? `background-image:url(${S.m.logo});background-size:cover;color:transparent` : ''}">${esc((S.m.biz[0] || 'D').toUpperCase())}</i>${esc(S.m.biz)}`; $('jrule').textContent = `${S.m.n} passages = ${S.m.gift}. Déjà inscrit ? Écrivez les mêmes nom et numéro pour retrouver votre carte.`; };
 $('join').onsubmit = async e => {
   e.preventDefault();
-  const name = ($('j_first').value.trim() + ' ' + $('j_last').value.trim()).trim(), tel = $('j_tel').value.trim();
+  const name = $('j_name').value.trim().replace(/\s+/g, ' '), tel = $('j_tel').value.trim();
+  if (name.split(' ').length < 2) return toast('Écrivez votre prénom et votre nom');
   if (digits(tel).length < 9) return toast('Numéro WhatsApp incomplet');
-  loading(true, 'Envoi…');
+  loading(true, 'Un instant…');
   try {
     if (!auth.currentUser) await auth.signInAnonymously();
-    ME = auth.currentUser.uid;
-    await cliRef(SID, ME).set({ name, tel, bd: $('j_bd').value || '', parCode: $('j_par').value.trim().toUpperCase(), status: 'pending', st: 0, log: [], code: '', req: 0, joined: Date.now(), msgs: [{ t: Date.now(), x: `Merci ${first(name)} ! Ta demande est envoyée à ${S.m.biz}. Ta carte s'active dès qu'ils la valident.` }], fil: [] });
-    e.target.reset(); watchMe(); location.hash = 'carte'; toast('Demande envoyée');
+    const key = keyOf(name, tel), old = await cliRef(SID, key).get();
+    ME = key; try { localStorage.setItem('dellusi-me-' + SID, key) } catch (e) {}
+    if (old.exists) { e.target.reset(); stop(); startClient(SID); toast('Bon retour ' + first(old.data().name) + ' !'); return; }
+    await cliRef(SID, key).set({ name, tel, bd: $('j_bd').value || '', parCode: $('j_par').value.trim().toUpperCase(), status: 'pending', st: 0, log: [], code: '', req: 0, joined: Date.now(), msgs: [{ t: Date.now(), x: `Merci ${first(name)} ! Ta demande est envoyée à ${S.m.biz}. Ta carte s'active dès qu'ils la valident.` }], fil: [] });
+    e.target.reset(); stop(); startClient(SID); toast('Demande envoyée');
   } catch (er) { toast(errFr(er)); }
   loading(false);
 };
@@ -223,10 +223,11 @@ const route = () => {
 addEventListener('hashchange', route);
 
 function watchMe() {
+  if (!ME) { S.c = []; S.cl = true; return; }
   unsub.push(cliRef(SID, ME).onSnapshot(d => { S.c = d.exists ? [{ id: d.id, ...d.data() }] : []; S.cl = true; if (S.m) { all(); route(); loading(false); } }, er => { loading(false); toast(errFr(er)); }));
 }
 async function startClient(sid) {
-  MODE = 'cli'; SID = sid; ME = auth.currentUser.uid;
+  MODE = 'cli'; SID = sid; ME = myKey(sid); S.cl = false;
   unsub.push(shopRef(sid).onSnapshot(d => {
     if (!d.exists) { S.m = null; loading(true, 'Ce lien ne correspond à aucune entreprise. Demandez un nouveau QR au commerce.'); return; }
     S.m = d.data(); all(); route(); if (S.cl) loading(false);
