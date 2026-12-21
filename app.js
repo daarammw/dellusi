@@ -218,13 +218,13 @@ const route = () => {
 addEventListener('hashchange', route);
 
 function watchMe() {
-  unsub.push(cliRef(SID, ME).onSnapshot(d => { S.c = d.exists ? [{ id: d.id, ...d.data() }] : []; all(); route(); loading(false); }, er => { loading(false); toast(errFr(er)); }));
+  unsub.push(cliRef(SID, ME).onSnapshot(d => { S.c = d.exists ? [{ id: d.id, ...d.data() }] : []; S.cl = true; if (S.m) { all(); route(); loading(false); } }, er => { loading(false); toast(errFr(er)); }));
 }
 async function startClient(sid) {
   MODE = 'cli'; SID = sid; ME = auth.currentUser.uid;
   unsub.push(shopRef(sid).onSnapshot(d => {
-    if (!d.exists) { loading(true, 'Ce commerce n\'existe pas ou plus.'); return; }
-    S.m = d.data(); all(); route();
+    if (!d.exists) { S.m = null; loading(true, 'Ce lien ne correspond à aucune entreprise. Demandez un nouveau QR au commerce.'); return; }
+    S.m = d.data(); all(); route(); if (S.cl) loading(false);
   }, er => { loading(true, errFr(er)); }));
   watchMe();
 }
@@ -241,7 +241,7 @@ function startPro(uid) {
 
 auth.onAuthStateChanged(u => {
   if (busy && !u) return;
-  stop(); S.m = null; S.c = [];
+  stop(); S.m = null; S.c = []; S.cl = false;
   if (u && !u.isAnonymous && !linkSid) { startPro(u.uid); return; }
   const sid = linkSid || savedSid;
   if (linkSid && !u) { auth.signInAnonymously().catch(er => loading(true, errFr(er))); return; }

@@ -88,7 +88,7 @@ a.big{display:flex;align-items:center;justify-content:center;min-height:56px;bor
 a.b3{background:var(--yel);color:#07142e}.start a.b2{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .disc{display:inline-block;margin-top:30px;color:#cfe0ff;font-weight:700;text-decoration:none}
 #v-accueil>:not(.start):not(style){display:none}
-body.isstart>nav:first-of-type,body.isauth>nav:first-of-type{display:none}</style>
+body>nav:first-of-type{display:none!important}body.isstart>nav:first-of-type,body.isauth>nav:first-of-type{display:none}</style>
 <div class="band hero" id="decouvrir"><div class="in">
 <div>
 <h1>Vos clients reviennent. Encore et encore.</h1>
@@ -372,8 +372,8 @@ body.isstart>nav:first-of-type,body.isauth>nav:first-of-type{display:none}</styl
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="config.js"></script>
-<script src="app.js"></script>
+<script src="config.js?v=4"></script>
+<script src="app.js?v=4"></script>
 
 </body>
 </html>
