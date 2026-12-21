@@ -219,6 +219,7 @@ body>nav:first-of-type{display:none!important}body.isstart>nav:first-of-type,bod
 <div class="band" style="padding-top:8px"><div class="in">
 <div class="box" id="reqb" style="margin-top:20px;background:#fff6cc"><h3>Demandes de tampon</h3><p class="note" style="margin:4px 0 6px">Ces clients disent être venus aujourd'hui. Validez si c'est vrai.</p><div id="reqs"></div></div>
 <div class="box" style="margin-top:20px;background:#fff6cc"><h3>Inscriptions à valider</h3><p class="note" style="margin:4px 0 10px">Vos clients s'inscrivent seuls en scannant le QR du comptoir. Validez ceux qui sont vraiment vos clients : ils entrent dans votre liste.</p><div id="news"></div></div>
+<h2 class="sec">Aujourd'hui</h2><div class="box" style="margin-top:8px"><p class="note" style="margin:0 0 6px">Chaque client qui scanne votre QR est enregistré : vous voyez si c'est sa 1re visite ou s'il est déjà inscrit.</p><div id="tday"></div></div>
 <h2 class="sec">Donner un tampon</h2>
 <div class="blk" id="p-tam"><div class="row2">
 <div class="box"><h3>Chercher un client</h3><p class="note" style="margin:4px 0 10px">Ou scannez sa carte avec l'appareil photo, dans la version réelle.</p><input id="q" placeholder="Nom ou numéro" autocomplete="off"><div id="hits"></div></div>
@@ -352,7 +353,7 @@ form[hidden]{display:none!important}.jtabs{display:flex;gap:8px;margin:18px 0 4p
 </div></div>
 
 </div></div></section>
-<section class="view" id="v-clients"><div class="band"><div class="in"><h1>Clients</h1><div class="blk" id="p-cli"><table class="cl stack"><thead><tr><th>Client</th><th>Tampons</th><th>Dernier passage</th><th>État</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
+<section class="view" id="v-clients"><div class="band"><div class="in"><h1>Clients</h1><div class="blk" id="p-cli"><table class="cl stack"><thead><tr><th>Client</th><th>Tampons</th><th>Visites</th><th>Dernier tampon</th><th>État</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
 </div></div></section>
 <section class="view" id="v-qr"><div class="band"><div class="in"><h1>QR du comptoir</h1><div class="blk" id="p-aff"><div class="aff">
 <div class="poster"><div style="font-weight:900;font-size:26px" id="a_biz"></div><div style="font-weight:700;color:#dbe6ff">Scannez et recevez votre carte de fidélité</div><div class="qr" id="qr1"></div><div style="font-weight:900;font-size:20px;color:var(--yel)" id="a_rule"></div></div><div><h3>À poser sur votre comptoir</h3><p style="color:var(--mut)">Imprimez cette affiche. Le client scanne le QR, écrit son nom et son numéro, et sa carte apparaît.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><p class="note" id="jl" style="word-break:break-all;width:100%;margin:0 0 6px"></p><button class="b2" id="cpy">Copier le lien d'inscription</button></div></div></div></div></div></div></section>
@@ -383,9 +384,9 @@ form[hidden]{display:none!important}.jtabs{display:flex;gap:8px;margin:18px 0 4p
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="icons.js?v=10"></script>
-<script src="config.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="icons.js?v=11"></script>
+<script src="config.js?v=11"></script>
+<script src="app.js?v=11"></script>
 
 </body>
 </html>

@@ -24,17 +24,20 @@ service cloud.firestore {
         allow get: if connecte();
         // Le client s'inscrit lui-même, en attente de validation, sans tampon.
         allow create: if connecte() && cid.matches('[0-9]{9}-[a-z]{1,40}')
-          && request.resource.data.keys().hasOnly(['name', 'tel', 'bd', 'parCode', 'status', 'st', 'log', 'code', 'req', 'joined', 'msgs', 'fil'])
+          && request.resource.data.keys().hasOnly(['name', 'tel', 'bd', 'parCode', 'status', 'st', 'log', 'code', 'req', 'joined', 'msgs', 'fil', 'seen'])
           && request.resource.data.status == 'pending' && request.resource.data.st == 0
           && request.resource.data.log.size() == 0 && request.resource.data.code == ''
           && request.resource.data.fil.size() == 0 && request.resource.data.msgs.size() <= 1
           && texte(request.resource.data.name, 80) && texte(request.resource.data.tel, 30)
-          && texte(request.resource.data.parCode, 20) && texte(request.resource.data.bd, 10);
+          && texte(request.resource.data.parCode, 20) && texte(request.resource.data.bd, 10)
+          && request.resource.data.seen.size() <= 1;
         // Le commerçant gère tout ; un client validé peut seulement demander un tampon.
         allow update: if connecte() && (request.auth.uid == sid
           || (resource.data.status == 'ok'
-              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['req'])
-              && request.resource.data.req is int));
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['req', 'seen'])
+              && request.resource.data.req is int && request.resource.data.seen.size() <= 60)
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['seen'])
+              && request.resource.data.seen is list && request.resource.data.seen.size() <= 60));
         allow delete: if connecte() && request.auth.uid == sid;
       }
     }

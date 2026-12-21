@@ -33,6 +33,12 @@ const R = () => Object.assign({}, RULES0, S.m && S.m.r || {});
 const fill = (t, c) => t.replace('{prenom}', first(c.name)).replace('{tampons}', (c.st % S.m.n) || (c.st ? S.m.n : 0));
 const last = c => c.log && c.log.length ? Math.max(...c.log) : (c.joined || Date.now());
 const V = () => S.c.filter(c => c.status == 'ok');
+// Visites : jours distincts où le client a ouvert sa carte (scan du QR ou connexion).
+const dkey = t => new Date(t).toLocaleDateString('fr-FR');
+const visits = c => new Set([...(c.seen || []), c.joined || 0].filter(Boolean).map(dkey)).size;
+const today = t => t && dkey(t) == dkey(Date.now());
+const seenToday = c => (c.seen || []).some(today) || today(c.joined);
+const lastSeen = c => Math.max(c.joined || 0, ...(c.seen || []));
 const stop = () => { unsub.forEach(f => f()); unsub = []; };
 
 // Lien du comptoir : ?s=<id du commerce>
@@ -126,7 +132,11 @@ const reqNo = id => { const c = S.c.find(x => x.id == id); upd(id, { req: 0, msg
 const logo = el => { el.style.backgroundImage = S.m.logo ? `url(${S.m.logo})` : ''; el.style.backgroundColor = S.m.col; el.textContent = S.m.logo ? '' : (S.m.biz[0] || 'D').toUpperCase(); };
 const head = () => { $('ah_name').textContent = S.m.biz; logo($('ah_logo')); logo($('pf_logo')); $('pc_name').textContent = S.m.biz; $('pc_sub').textContent = [S.m.type, S.m.city].filter(Boolean).join(' · '); $('t_sub').textContent = [S.m.type, S.m.city].filter(Boolean).join(' · '); };
 const kpi = () => { const now = Date.now(), w = V().reduce((a, c) => a + (c.log || []).filter(t => now - t < 7 * day).length, 0), due = V().filter(c => now - last(c) > R().relance.days * day).length, rw = V().reduce((a, c) => a + Math.floor(c.st / S.m.n), 0);
-  $('kpi').innerHTML = [[V().length, 'clients'], [w, 'tampons cette semaine'], [rw, 'récompenses gagnées'], [due, 'à relancer']].map(([v, l]) => `<div><b>${v}</b>${l}</div>`).join(''); };
+  $('kpi').innerHTML = [[S.c.filter(c => c.status != 'no' && seenToday(c)).length, 'visites aujourd\'hui'], [V().length, 'clients'], [w, 'tampons cette semaine'], [due, 'à relancer']].map(([v, l]) => `<div><b>${v}</b>${l}</div>`).join(''); };
+const tday = () => { const L = S.c.filter(c => c.status != 'no' && seenToday(c)).sort((a, b) => lastSeen(b) - lastSeen(a));
+  $('tday').innerHTML = L.map(c => { const n = visits(c), firstV = today(c.joined) && n <= 1; const hr = new Date(lastSeen(c)).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    return `<div class="hit"><b>${esc(c.name)} ${firstV ? '<span class="tag y">1re visite</span>' : `<span class="tag g">Déjà inscrit · ${n}e visite</span>`}<br><span class="note">${hr} · ${c.status == 'pending' ? 'inscription à valider' : (c.st % S.m.n) + ' / ' + S.m.n + ' tampons'}</span></b>${c.status == 'ok' ? `<button class="b1" data-s="${esc(c.id)}">+1 tampon</button>` : ''}</div>`; }).join('') || '<p class="note">Personne n\'a encore scanné votre QR aujourd\'hui.</p>'; };
+$('tday').onclick = e => { const b = e.target.closest('[data-s]'); if (b) stamp(b.dataset.s); };
 const news = () => { const L = S.c.filter(c => c.status == 'pending'); $('news').innerHTML = L.map(c => { const pr = c.parCode && V().find(x => x.code == c.parCode); return `<div class="hit"><b>${esc(c.name)} <span class="tag y">Nouveau</span><br><span class="note">${esc(c.tel)} · ${ago(c.joined || Date.now())}${pr ? ' · invité par ' + esc(first(pr.name)) : ''}</span></b><button class="b1" data-v="${esc(c.id)}">Valider</button><button class="b2" data-x="${esc(c.id)}" style="padding:10px 12px">Non</button></div>`; }).join('') || '<p class="note">Aucune inscription en attente.</p>'; };
 $('news').onclick = e => { const v = e.target.closest('[data-v]'), x = e.target.closest('[data-x]'); if (v) validate(v.dataset.v); if (x) refuse(x.dataset.x); };
 const reqs = () => { const L = V().filter(c => c.req); $('reqb').style.display = L.length ? '' : 'none'; $('reqs').innerHTML = L.map(c => `<div class="hit"><b>${esc(c.name)}<br><span class="note">${c.st % S.m.n} / ${S.m.n} · demandé ${ago(c.req)}</span></b><button class="b1" data-ok="${esc(c.id)}">Valider</button><button class="b2" data-no="${esc(c.id)}" style="padding:10px 12px">Non</button></div>`).join(''); };
@@ -134,7 +144,7 @@ $('reqs').onclick = e => { const o = e.target.closest('[data-ok]'), n = e.target
 const hits = () => { const q = $('q').value.trim().toLowerCase(); const L = V().filter(c => !q || c.name.toLowerCase().includes(q) || digits(c.tel).includes(q.replace(/\D/g, '') || '#')).slice(0, 8);
   $('hits').innerHTML = L.map(c => `<div class="hit"><b>${esc(c.name)}<br><span class="note">${c.st % S.m.n} / ${S.m.n} · ${ago(last(c))}</span></b><button class="b1" data-s="${esc(c.id)}">+1 tampon</button></div>`).join('') || '<p class="note">Aucun client trouvé.</p>'; };
 $('q').oninput = hits; $('hits').onclick = e => { const b = e.target.closest('[data-s]'); if (b) stamp(b.dataset.s); };
-const rows = () => { const r = R(); $('rows').innerHTML = V().map(c => { const d = Math.floor((Date.now() - last(c)) / day), k = c.st % S.m.n, full = c.st > 0 && k == 0, lt = d > r.relance.days; return `<tr><td><b>${esc(c.name)}</b><br><span class="note">${esc(c.tel)}</span></td><td><div class="bar"><i style="width:${(full ? S.m.n : k) / S.m.n * 100}%"></i></div><span class="note">${full ? S.m.n : k} / ${S.m.n}</span></td><td>${ago(last(c))}</td><td>${full ? '<span class="tag y">Récompense</span>' : lt ? '<span class="tag r">À relancer</span>' : '<span class="tag g">Fidèle</span>'}</td><td><a class="wa" href="${wa(c.tel, fill(r.relance.txt, c))}" target="_blank" rel="noopener">WhatsApp</a></td></tr>`; }).join('') || '<tr><td colspan="5" class="note">Pas encore de client. Posez le QR sur votre comptoir.</td></tr>'; };
+const rows = () => { const r = R(); $('rows').innerHTML = V().map(c => { const d = Math.floor((Date.now() - last(c)) / day), k = c.st % S.m.n, full = c.st > 0 && k == 0, lt = d > r.relance.days; return `<tr><td><b>${esc(c.name)}</b><br><span class="note">${esc(c.tel)}</span></td><td><div class="bar"><i style="width:${(full ? S.m.n : k) / S.m.n * 100}%"></i></div><span class="note">${full ? S.m.n : k} / ${S.m.n}</span></td><td>${visits(c)} visite${visits(c) > 1 ? 's' : ''}<br><span class="note">dernière : ${ago(lastSeen(c))}</span></td><td>${ago(last(c))}</td><td>${full ? '<span class="tag y">Récompense</span>' : lt ? '<span class="tag r">À relancer</span>' : '<span class="tag g">Fidèle</span>'}</td><td><a class="wa" href="${wa(c.tel, fill(r.relance.txt, c))}" target="_blank" rel="noopener">WhatsApp</a></td></tr>`; }).join('') || '<tr><td colspan="6" class="note">Pas encore de client. Posez le QR sur votre comptoir.</td></tr>'; };
 const RL = [['relance', 'Relance des clients absents', 'Après {d} jours sans visite'], ['fete', 'Fêtes : Tabaski, Korité, Noël', 'Le matin de la fête'], ['anniv', 'Anniversaire', 'Le jour de l\'anniversaire'], ['prox', 'Alerte de proximité', 'Voir Profil → Proximité']];
 const rules = () => { const r = R(); $('rules').innerHTML = RL.map(([k, t, w]) => `<div class="rule"><div class="tx"><b>${t}</b><div class="note">${w.replace('{d}', `<input data-d="${k}" type="number" min="3" max="90" value="${r[k].days || 21}" style="width:70px;min-height:36px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 6px">`)}</div><div class="msgp" contenteditable="true" data-t="${k}">${esc(r[k].txt)}</div></div><button class="sw ${r[k].on ? 'on' : ''}" data-k="${k}" aria-label="Activer ${t}"></button></div>`).join('');
   const due = r.relance.on ? V().filter(c => Date.now() - last(c) > r.relance.days * day) : []; $('due').innerHTML = due.map(c => `<div class="hit"><b>${esc(c.name)}<br><span class="note">${esc(fill(r.relance.txt, c))}</span></b><a class="wa" href="${wa(c.tel, fill(r.relance.txt, c))}" target="_blank" rel="noopener">Envoyer</a></div>`).join('') || '<p class="note">Personne à relancer aujourd\'hui.</p>'; };
@@ -171,7 +181,7 @@ $('join').onsubmit = async e => {
     const key = keyOf(name, tel), old = await cliRef(SID, key).get();
     ME = key; try { localStorage.setItem('dellusi-me-' + SID, key) } catch (e) {}
     if (old.exists) { e.target.reset(); stop(); startClient(SID); toast('Bon retour ' + first(old.data().name) + ' !'); return; }
-    await cliRef(SID, key).set({ name, tel, bd: $('j_bd').value || '', parCode: $('j_par').value.trim().toUpperCase(), status: 'pending', st: 0, log: [], code: '', req: 0, joined: Date.now(), msgs: [{ t: Date.now(), x: `Merci ${first(name)} ! Ta demande est envoyée à ${S.m.biz}. Ta carte s'active dès qu'ils la valident.` }], fil: [] });
+    await cliRef(SID, key).set({ name, tel, bd: $('j_bd').value || '', parCode: $('j_par').value.trim().toUpperCase(), status: 'pending', st: 0, log: [], code: '', req: 0, joined: Date.now(), msgs: [{ t: Date.now(), x: `Merci ${first(name)} ! Ta demande est envoyée à ${S.m.biz}. Ta carte s'active dès qu'ils la valident.` }], fil: [], seen: [Date.now()] });
     e.target.reset(); stop(); startClient(SID); toast('Demande envoyée');
   } catch (er) { toast(errFr(er)); }
   loading(false);
@@ -216,7 +226,7 @@ const all = () => {
   const run = fs => fs.forEach(f => { try { f(); } catch (e) { console.error(e); } });
   document.body.classList.toggle('pro', MODE == 'pro');
   if (!S.m) return;
-  if (MODE == 'pro') run([head, kpi, news, reqs, hits, rows, rules, prox, aff, pf]);
+  if (MODE == 'pro') run([head, kpi, tday, news, reqs, hits, rows, rules, prox, aff, pf]);
   if (MODE == 'cli') run([jv, cview]);
 };
 const APP = ['tableau', 'profil', 'infos', 'messages', 'proximite', 'clients', 'qr'];
@@ -239,7 +249,13 @@ addEventListener('hashchange', route);
 
 function watchMe() {
   if (!ME) { S.c = []; S.cl = true; return; }
-  unsub.push(cliRef(SID, ME).onSnapshot(d => { S.c = d.exists ? [{ id: d.id, ...d.data() }] : []; S.cl = true; if (S.m) { all(); route(); loading(false); } }, er => { loading(false); toast(errFr(er)); }));
+  let marked = false;
+  unsub.push(cliRef(SID, ME).onSnapshot(d => {
+    S.c = d.exists ? [{ id: d.id, ...d.data() }] : []; S.cl = true;
+    const c = S.c[0];
+    if (c && !marked) { marked = true; const sn = c.seen || []; if (Date.now() - Math.max(0, ...sn) > 36e5) cliRef(SID, ME).update({ seen: [...sn, Date.now()].slice(-60) }).catch(() => {}); }
+    if (S.m) { all(); route(); loading(false); }
+  }, er => { loading(false); toast(errFr(er)); }));
 }
 async function startClient(sid) {
   MODE = 'cli'; SID = sid; ME = myKey(sid); S.cl = false;
