@@ -61,7 +61,7 @@ $('s_cols').onclick = e => { const b = e.target.closest('button'); if (b) { col 
   $('sign').addEventListener('reset', () => { n = 10; up(); $('back1').onclick(); });
 })();
 const email = tel => digits(tel) + '@dellusi.app';
-const errFr = e => ({ 'auth/email-already-in-use': 'Ce numéro a déjà un compte. Connectez-vous.', 'auth/wrong-password': 'Numéro ou code secret incorrect.', 'auth/invalid-credential': 'Numéro ou code secret incorrect.', 'auth/user-not-found': 'Aucune entreprise avec ce numéro.', 'auth/invalid-login-credentials': 'Numéro ou code secret incorrect.', 'auth/too-many-requests': 'Trop d\'essais. Attendez quelques minutes.', 'auth/network-request-failed': 'Pas de connexion internet.' }[e && e.code] || 'Erreur : ' + (e && e.message || e));
+const errFr = e => ({ 'auth/email-already-in-use': 'Ce numéro a déjà un compte. Connectez-vous.', 'auth/wrong-password': 'Numéro ou code secret incorrect.', 'auth/invalid-credential': 'Numéro ou code secret incorrect.', 'auth/user-not-found': 'Aucune entreprise avec ce numéro.', 'auth/invalid-login-credentials': 'Numéro ou code secret incorrect.', 'auth/too-many-requests': 'Trop d\'essais. Attendez quelques minutes.', 'auth/network-request-failed': 'Pas de connexion internet.', 'auth/admin-restricted-operation': 'Inscription des clients pas encore activée par Dellusi. Réessayez plus tard.', 'auth/operation-not-allowed': 'Ce mode de connexion n\'est pas encore activé par Dellusi.', 'permission-denied': 'Accès refusé. Réessayez ou contactez Dellusi.' }[e && e.code] || 'Erreur : ' + (e && e.message || e));
 $('sign').onsubmit = async e => {
   e.preventDefault();
   const tel = $('s_tel').value.trim(), pin = $('s_pin').value.trim();
