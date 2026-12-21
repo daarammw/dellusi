@@ -239,6 +239,7 @@ function startPro(uid) {
   }, er => toast(errFr(er))));
 }
 
+if (location.hash.startsWith('#r-')) { loading(true, 'Ce lien vient de l\'ancienne démo. Demandez le nouveau QR à l\'entreprise.'); throw new Error('ancien lien'); }
 auth.onAuthStateChanged(u => {
   if (busy && !u) return;
   stop(); S.m = null; S.c = []; S.cl = false;
