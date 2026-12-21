@@ -184,7 +184,8 @@ body>nav:first-of-type{display:none!important}body.isstart>nav:first-of-type,bod
 <div class="w"><div style="font-weight:700;font-size:15px">Après combien de visites le client gagne son cadeau ?</div>
 <div class="nb"><button type="button" id="nm">−</button><b id="nv">10</b><button type="button" id="np">+</button></div>
 <div class="note" id="nex">Exemple : à la 10e visite, le client reçoit son cadeau.</div></div>
-<label class="w">Le cadeau<input id="s_gift" value="Une coupe offerte"></label>
+<div class="w"><div style="font-weight:700;font-size:15px">Vos tampons</div><div class="note">Le dessin change selon votre activité.</div><div class="sprev" id="s_prev"></div></div>
+<label class="w">Le cadeau<input id="s_gift" value="Une coupe offerte" maxlength="60"></label>
 <div class="w"><div style="font-weight:700;font-size:14px;margin-bottom:8px">Couleur de la carte</div><div class="cols" id="s_cols"></div></div>
 <div class="w" style="display:flex;gap:10px"><button class="b2" type="button" id="back1">Retour</button><button class="b1" type="submit" style="flex:1">Commencer mes 15 jours gratuits</button></div>
 </div>
@@ -356,6 +357,8 @@ body>nav:first-of-type{display:none!important}body.isstart>nav:first-of-type,bod
 .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}
 .stamps i{aspect-ratio:1;border-radius:50%;border:3px dashed rgba(255,255,255,.65);display:grid;place-items:center;font-style:normal;font-weight:900}
 .stamps i.on{background:#fff;border-style:solid}
+.stamps i{display:grid;place-items:center}.stamps i svg{width:62%;height:62%;color:rgba(255,255,255,.45)}.stamps i.on svg{color:inherit}
+.sprev{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:14px;border-radius:18px;margin:10px 0 4px}.sprev i{aspect-ratio:1;border-radius:50%;border:3px dashed rgba(255,255,255,.65);display:grid;place-items:center}.sprev i.on{background:#fff;border-style:solid}.sprev svg{width:62%;height:62%;color:rgba(255,255,255,.5)}.sprev i.on svg{color:inherit}
 .hist{list-style:none;padding:0;margin:10px 0}.hist li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
 @media(max-width:760px){.cc{grid-template-columns:1fr}}
 </style>
@@ -372,8 +375,9 @@ body>nav:first-of-type{display:none!important}body.isstart>nav:first-of-type,bod
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="config.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="icons.js?v=7"></script>
+<script src="config.js?v=7"></script>
+<script src="app.js?v=7"></script>
 
 </body>
 </html>
