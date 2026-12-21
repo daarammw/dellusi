@@ -173,7 +173,7 @@ body>nav:first-of-type{display:none!important}body.isstart>nav:first-of-type,bod
 <form id="sign" class="f">
 <div class="w g1" style="display:contents">
 <label class="w">Votre activité<select id="s_type" required><option value="" disabled selected>Choisissez votre activité</option><optgroup label="Beauté et bien-être"><option>Barbier</option><option>Salon de coiffure</option><option>Institut de beauté</option><option>Onglerie</option><option>Spa et massage</option><option>Maquilleuse</option></optgroup><optgroup label="Restauration"><option>Restaurant</option><option>Fast-food</option><option>Café</option><option>Boulangerie et pâtisserie</option><option>Dibiterie et grillades</option><option>Glacier et jus</option></optgroup><optgroup label="Commerce"><option>Boutique de vêtements</option><option>Chaussures et accessoires</option><option>Cosmétiques et parfums</option><option>Alimentation et supérette</option><option>Téléphonie et accessoires</option><option>Quincaillerie</option><option>Librairie et papeterie</option></optgroup><optgroup label="Services"><option>Pressing et laverie</option><option>Lavage auto</option><option>Couture et tailleur</option><option>Réparation de téléphones</option><option>Garage et mécanique</option><option>Salle de sport</option><option>Impression et cyber</option><option>Photographe</option></optgroup><option>Autre activité</option></select></label>
-<label class="w">Nom de l'entreprise<input id="s_biz" required placeholder="Ex. : Teranga Barber"></label>
+<label class="w">Nom de l'entreprise<input id="s_biz" maxlength="60" required placeholder="Ex. : Teranga Barber"></label>
 <label class="w">Numéro WhatsApp de l'entreprise<input id="s_tel" inputmode="tel" required placeholder="77 000 00 00"></label><label class="w">Choisissez un code secret (6 chiffres)<input id="s_pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="new-password"><span class="note" style="font-weight:400">Il vous servira à vous reconnecter. Ne le donnez à personne.</span></label>
 <label>Votre prénom<input id="s_first" required></label>
 <label>Votre nom<input id="s_last" required></label>
@@ -287,11 +287,11 @@ body>nav:first-of-type{display:none!important}body.isstart>nav:first-of-type,bod
 <h1 style="margin-top:18px">Votre carte de fidélité</h1>
 <p style="color:var(--mut)" id="jrule"></p>
 <form id="join" class="f">
-<label>Prénom<input id="j_first" required></label>
-<label>Nom<input id="j_last" required></label>
-<label class="w">Numéro WhatsApp<input id="j_tel" inputmode="tel" required placeholder="77 000 00 00"></label>
+<label>Prénom<input id="j_first" required maxlength="38"></label>
+<label>Nom<input id="j_last" required maxlength="38"></label>
+<label class="w">Numéro WhatsApp<input id="j_tel" inputmode="tel" maxlength="20" required placeholder="77 000 00 00"></label>
 <label class="w">Date d'anniversaire (facultatif)<input id="j_bd" type="date"></label>
-<label class="w">Code de parrainage d'un ami (facultatif)<input id="j_par" placeholder="MOUSSA-1234" autocapitalize="characters"></label>
+<label class="w">Code de parrainage d'un ami (facultatif)<input id="j_par" maxlength="20" placeholder="MOUSSA-1234" autocapitalize="characters"></label>
 <div class="w"><button class="b1" type="submit" style="width:100%">Recevoir ma carte</button></div>
 </form>
 <p class="note" style="margin-top:12px">C'est gratuit. Vos informations restent chez ce commerce.</p>
@@ -372,8 +372,8 @@ body>nav:first-of-type{display:none!important}body.isstart>nav:first-of-type,bod
 <script src="vendor/firebase-app-compat.js"></script>
 <script src="vendor/firebase-auth-compat.js"></script>
 <script src="vendor/firebase-firestore-compat.js"></script>
-<script src="config.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="config.js?v=6"></script>
+<script src="app.js?v=6"></script>
 
 </body>
 </html>
